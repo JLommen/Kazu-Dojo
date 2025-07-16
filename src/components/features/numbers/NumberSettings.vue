@@ -18,13 +18,8 @@
   <!-- Settings card with hover effects -->
   <div class="card-hover">
     <div class="flex items-center justify-between mb-6">
-      <h3 class="text-xl font-semibold" style="color: var(--text-primary);">
-        Settings
-      </h3>
-      <button
-        @click="isOpen = !isOpen"
-        class="btn-ghost flex items-center space-x-2"
-      >
+      <h3 class="text-xl font-semibold" style="color: var(--text-primary)">Settings</h3>
+      <button @click="isOpen = !isOpen" class="btn-ghost flex items-center space-x-2">
         <i :class="isOpen ? 'i-lucide-chevron-up' : 'i-lucide-settings'" class="w-5 h-5"></i>
         <span>{{ isOpen ? 'Hide' : 'Show' }} Settings</span>
       </button>
@@ -35,10 +30,13 @@
       <div v-if="isOpen" class="space-y-6">
         <!-- Digit range selection with dual-range slider -->
         <div>
-          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary);">
-            Number of Digits: <span class="font-bold" style="color: var(--accent-primary);">{{ digitRange[0] }} - {{ digitRange[1] }}</span>
+          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary)">
+            Number of Digits:
+            <span class="font-bold" style="color: var(--accent-primary)"
+              >{{ digitRange[0] }} - {{ digitRange[1] }}</span
+            >
           </label>
-          
+
           <!-- Custom dual-range slider for min/max digit selection -->
           <div class="range-slider-container">
             <input
@@ -47,7 +45,10 @@
               :max="16"
               :value="digitRange[0]"
               @input="updateMinDigits"
-              class="range-slider range-slider-min"
+              :class="[
+                'range-slider range-slider-min',
+                { hidden: digitRange[0] === digitRange[1] },
+              ]"
             />
             <input
               type="range"
@@ -58,25 +59,22 @@
               class="range-slider range-slider-max"
             />
             <div class="range-track">
-              <div 
+              <div
                 class="range-fill"
                 :style="`left: ${((digitRange[0] - 1) / 15) * 100}%; right: ${100 - ((digitRange[1] - 1) / 15) * 100}%;`"
               ></div>
             </div>
-            <div class="range-labels">
-              <span>1</span>
-              <span>16</span>
-            </div>
+            <!-- Removed range labels for cleaner look -->
           </div>
-          
-          <p class="text-sm mt-3" style="color: var(--text-muted);">
+
+          <p class="text-sm mt-3" style="color: var(--text-muted)">
             The app will choose a random digit count in this range.
           </p>
         </div>
 
         <!-- Number format selection (Japanese, Western, etc.) -->
         <div>
-          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary);">
+          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary)">
             Number Format
           </label>
           <div class="grid grid-cols-2 gap-3">
@@ -85,40 +83,35 @@
               :key="format.value"
               :class="[
                 'flex items-center p-3 rounded-lg border-2 cursor-pointer transition-all duration-200',
-                numberFormat === format.value
-                  ? 'shadow-md'
-                  : 'hover:shadow-sm'
+                numberFormat === format.value ? 'shadow-md' : 'hover:shadow-sm',
               ]"
-              :style="numberFormat === format.value
-                ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
-                : 'border-color: var(--border-light); background: var(--bg-primary);'
+              :style="
+                numberFormat === format.value
+                  ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
+                  : 'border-color: var(--border-light); background: var(--bg-primary);'
               "
             >
-              <input
-                type="radio"
-                :value="format.value"
-                v-model="numberFormat"
-                class="sr-only"
-              />
+              <input type="radio" :value="format.value" v-model="numberFormat" class="sr-only" />
               <div class="flex items-center space-x-3">
                 <div
-                  :class="[
-                    'w-4 h-4 rounded-full border-2 flex items-center justify-center',
-                  ]"
-                  :style="numberFormat === format.value
-                    ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
-                    : 'border-color: var(--border-medium); background: transparent;'
+                  :class="['w-4 h-4 rounded-full border-2 flex items-center justify-center']"
+                  :style="
+                    numberFormat === format.value
+                      ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
+                      : 'border-color: var(--border-medium); background: transparent;'
                   "
                 >
                   <div
                     v-if="numberFormat === format.value"
                     class="w-2 h-2 rounded-full"
-                    style="background: white;"
+                    style="background: white"
                   ></div>
                 </div>
                 <div>
-                  <div class="font-medium" style="color: var(--text-primary);">{{ format.label }}</div>
-                  <div class="text-sm" style="color: var(--text-muted);">{{ format.example }}</div>
+                  <div class="font-medium" style="color: var(--text-primary)">
+                    {{ format.label }}
+                  </div>
+                  <div class="text-sm" style="color: var(--text-muted)">{{ format.example }}</div>
                 </div>
               </div>
             </label>
@@ -127,7 +120,7 @@
 
         <!-- Japanese counter selection for realistic practice -->
         <div>
-          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary);">
+          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary)">
             Counters (Optional)
           </label>
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -136,13 +129,12 @@
               :key="counter.id"
               :class="[
                 'flex items-center p-3 rounded-lg border-2 cursor-pointer transition-all duration-200',
-                selectedCounters.includes(counter.id)
-                  ? 'shadow-md'
-                  : 'hover:shadow-sm'
+                selectedCounters.includes(counter.id) ? 'shadow-md' : 'hover:shadow-sm',
               ]"
-              :style="selectedCounters.includes(counter.id)
-                ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
-                : 'border-color: var(--border-light); background: var(--bg-primary);'
+              :style="
+                selectedCounters.includes(counter.id)
+                  ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
+                  : 'border-color: var(--border-light); background: var(--bg-primary);'
               "
             >
               <input
@@ -153,37 +145,36 @@
               />
               <div class="flex items-center space-x-3">
                 <div
-                  :class="[
-                    'w-4 h-4 rounded border-2 flex items-center justify-center',
-                  ]"
-                  :style="selectedCounters.includes(counter.id)
-                    ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
-                    : 'border-color: var(--border-medium); background: transparent;'
+                  :class="['w-4 h-4 rounded border-2 flex items-center justify-center']"
+                  :style="
+                    selectedCounters.includes(counter.id)
+                      ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
+                      : 'border-color: var(--border-medium); background: transparent;'
                   "
                 >
                   <i
                     v-if="selectedCounters.includes(counter.id)"
                     class="i-lucide-check w-3 h-3"
-                    style="color: white;"
+                    style="color: white"
                   ></i>
                 </div>
                 <div>
-                  <div class="font-medium" style="color: var(--text-primary);">
+                  <div class="font-medium" style="color: var(--text-primary)">
                     {{ counter.kanji }} ({{ counter.romaji }})
                   </div>
-                  <div class="text-sm" style="color: var(--text-muted);">{{ counter.english }}</div>
+                  <div class="text-sm" style="color: var(--text-muted)">{{ counter.english }}</div>
                 </div>
               </div>
             </label>
           </div>
-          <p class="text-sm mt-2" style="color: var(--text-muted);">
+          <p class="text-sm mt-2" style="color: var(--text-muted)">
             If any counter is enabled, a random count is generated with that counter.
           </p>
         </div>
 
         <!-- Reading display preferences (furigana/romaji) -->
         <div>
-          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary);">
+          <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary)">
             Reading Options
           </label>
           <div class="flex space-x-6">
@@ -192,18 +183,18 @@
                 type="checkbox"
                 v-model="showFurigana"
                 class="w-4 h-4 rounded transition-colors duration-200"
-                style="color: var(--accent-primary); border-color: var(--border-medium);"
+                style="color: var(--accent-primary); border-color: var(--border-medium)"
               />
-              <span style="color: var(--text-primary);">Furigana</span>
+              <span style="color: var(--text-primary)">Furigana</span>
             </label>
             <label class="flex items-center space-x-2">
               <input
                 type="checkbox"
                 v-model="showRomaji"
                 class="w-4 h-4 rounded transition-colors duration-200"
-                style="color: var(--accent-primary); border-color: var(--border-medium);"
+                style="color: var(--accent-primary); border-color: var(--border-medium)"
               />
-              <span style="color: var(--text-primary);">Romaji</span>
+              <span style="color: var(--text-primary)">Romaji</span>
             </label>
           </div>
         </div>
@@ -240,7 +231,7 @@ const isOpen = computed({
   set: (value) => {
     settingsStore.numberSettingsOpen = value
     settingsStore.saveUISettings()
-  }
+  },
 })
 
 /**
@@ -252,7 +243,7 @@ const digitRange = computed({
   set: (value) => {
     settingsStore.digitRange = value
     settingsStore.saveSettings()
-  }
+  },
 })
 
 /**
@@ -264,7 +255,7 @@ const numberFormat = computed({
   set: (value) => {
     settingsStore.numberFormat = value
     settingsStore.saveSettings()
-  }
+  },
 })
 
 /**
@@ -276,7 +267,7 @@ const selectedCounters = computed({
   set: (value) => {
     settingsStore.selectedCounters = value
     settingsStore.saveSettings()
-  }
+  },
 })
 
 /**
@@ -288,7 +279,7 @@ const showFurigana = computed({
   set: (value) => {
     settingsStore.showFurigana = value
     settingsStore.saveSettings()
-  }
+  },
 })
 
 /**
@@ -300,7 +291,7 @@ const showRomaji = computed({
   set: (value) => {
     settingsStore.showRomaji = value
     settingsStore.saveSettings()
-  }
+  },
 })
 
 // ============================================================================
@@ -315,7 +306,7 @@ const formatOptions = [
   { value: 'jpn', label: 'Japanese Notation', example: '1万2345' },
   { value: 'fours', label: 'Groups of 4', example: '1234 5678' },
   { value: 'west', label: 'Western Grouping', example: '1,234,567' },
-  { value: 'none', label: 'No Grouping', example: '1234567' }
+  { value: 'none', label: 'No Grouping', example: '1234567' },
 ]
 
 /**
@@ -330,23 +321,43 @@ const availableCounters = AVAILABLE_COUNTERS
 
 /**
  * Update minimum digit range from slider input
- * Ensures min doesn't exceed max value
+ * Allows equal values and creates split handles when dragging
  */
 const updateMinDigits = (event: Event) => {
   const value = parseInt((event.target as HTMLInputElement).value)
-  if (value <= digitRange.value[1]) {
-    digitRange.value = [value, digitRange.value[1]]
+  const maxValue = digitRange.value[1]
+
+  // Allow equal values, but ensure min doesn't exceed max
+  if (value > maxValue) {
+    // If min exceeds max, set both to the new value
+    digitRange.value = [value, value]
+    // Update both slider values
+    ;(event.target as HTMLInputElement).value = value.toString()
+    const maxSlider = document.querySelector('.range-slider-max') as HTMLInputElement
+    if (maxSlider) maxSlider.value = value.toString()
+  } else {
+    digitRange.value = [value, maxValue]
   }
 }
 
 /**
  * Update maximum digit range from slider input
- * Ensures max doesn't fall below min value
+ * Allows equal values and creates split handles when dragging
  */
 const updateMaxDigits = (event: Event) => {
   const value = parseInt((event.target as HTMLInputElement).value)
-  if (value >= digitRange.value[0]) {
-    digitRange.value = [digitRange.value[0], value]
+  const minValue = digitRange.value[0]
+
+  // Allow equal values, but ensure max doesn't fall below min
+  if (value < minValue) {
+    // If max falls below min, set both to the new value
+    digitRange.value = [value, value]
+    // Update both slider values
+    ;(event.target as HTMLInputElement).value = value.toString()
+    const minSlider = document.querySelector('.range-slider-min') as HTMLInputElement
+    if (minSlider) minSlider.value = value.toString()
+  } else {
+    digitRange.value = [minValue, value]
   }
 }
 </script>
@@ -464,6 +475,12 @@ const updateMaxDigits = (event: Event) => {
   z-index: 1;
 }
 
+/* Hide min slider when values are equal */
+.range-slider-min.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Slide transition */
 .slide-enter-active,
 .slide-leave-active {
@@ -481,15 +498,15 @@ const updateMaxDigits = (event: Event) => {
   .grid {
     grid-template-columns: 1fr;
   }
-  
+
   .range-slider::-webkit-slider-thumb {
     width: 24px;
     height: 24px;
   }
-  
+
   .range-slider::-moz-range-thumb {
     width: 24px;
     height: 24px;
   }
 }
-</style> 
+</style>

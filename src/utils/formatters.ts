@@ -27,27 +27,27 @@ export function chunkNumberRight(numStr: string, chunkSize = 4): string[] {
  * @returns Formatted Japanese number string
  */
 export function formatJapanese(numStr: string): string {
-  if (!numStr) return ""
+  if (!numStr) return ''
   const asInt = parseInt(numStr, 10)
-  if (isNaN(asInt) || asInt === 0) return "0"
+  if (isNaN(asInt) || asInt === 0) return '0'
   numStr = asInt.toString()
 
   const chunks = chunkNumberRight(numStr, 4)
-  const units = ["", "万", "億", "兆"] // Japanese number units
+  const units = ['', '万', '億', '兆'] // Japanese number units
   const parts: string[] = []
-  
+
   for (let i = 0; i < chunks.length; i++) {
     if (i >= units.length) break
     let c = chunks[i]
-    if (c === "0000") continue // Skip empty chunks
+    if (c === '0000') continue // Skip empty chunks
     const n = parseInt(c, 10)
     if (n === 0) continue
     const unit = units[i]
     parts.push(n.toString() + unit)
   }
-  
+
   parts.reverse() // Reverse to get correct order
-  return parts.join("") || numStr
+  return parts.join('') || numStr
 }
 
 /**
@@ -57,12 +57,12 @@ export function formatJapanese(numStr: string): string {
  * @returns Space-separated number string
  */
 export function formatGroupsOf4(numStr: string): string {
-  let s = ""
+  let s = ''
   let i = numStr.length
   while (i > 0) {
     let start = Math.max(i - 4, 0)
     let chunk = numStr.slice(start, i)
-    s = s ? chunk + " " + s : chunk
+    s = s ? chunk + ' ' + s : chunk
     i -= 4
   }
   return s
@@ -77,7 +77,7 @@ export function formatGroupsOf4(numStr: string): string {
 export function formatWestern(numStr: string): string {
   const val = parseInt(numStr, 10)
   if (isNaN(val)) return numStr
-  return val.toLocaleString("en-US")
+  return val.toLocaleString('en-US')
 }
 
 /**
@@ -96,13 +96,13 @@ export function formatNone(numStr: string): string {
  */
 export function getFormatFunction(format: 'jpn' | 'fours' | 'west' | 'none') {
   switch (format) {
-    case "jpn":
+    case 'jpn':
       return formatJapanese
-    case "fours":
+    case 'fours':
       return formatGroupsOf4
-    case "west":
+    case 'west':
       return formatWestern
-    case "none":
+    case 'none':
       return formatNone
     default:
       return formatNone
@@ -131,30 +131,66 @@ function convertToRomaji(num: number, chyou: boolean = false): string {
   // Handle thousands place
   if (thousands > 0) {
     switch (thousands) {
-      case 1: parts.push("sen "); break
-      case 2: parts.push("nisen "); break
-      case 3: parts.push("sanzen "); break
-      case 4: parts.push("yonsen "); break
-      case 5: parts.push("gosen "); break
-      case 6: parts.push("rokusen "); break
-      case 7: parts.push("nanasen "); break
-      case 8: parts.push("hassen "); break
-      case 9: parts.push("kyuusen "); break
+      case 1:
+        parts.push('sen ')
+        break
+      case 2:
+        parts.push('nisen ')
+        break
+      case 3:
+        parts.push('sanzen ')
+        break
+      case 4:
+        parts.push('yonsen ')
+        break
+      case 5:
+        parts.push('gosen ')
+        break
+      case 6:
+        parts.push('rokusen ')
+        break
+      case 7:
+        parts.push('nanasen ')
+        break
+      case 8:
+        parts.push('hassen ')
+        break
+      case 9:
+        parts.push('kyuusen ')
+        break
     }
   }
 
   // Handle hundreds place
   if (hundreds > 0) {
     switch (hundreds) {
-      case 1: parts.push("hyaku "); break
-      case 2: parts.push("nihyaku "); break
-      case 3: parts.push("sanbyaku "); break
-      case 4: parts.push("yonhyaku "); break
-      case 5: parts.push("gohyaku "); break
-      case 6: parts.push("roppyaku "); break
-      case 7: parts.push("nanahyaku "); break
-      case 8: parts.push("happyaku "); break
-      case 9: parts.push("kyuuhyaku "); break
+      case 1:
+        parts.push('hyaku ')
+        break
+      case 2:
+        parts.push('nihyaku ')
+        break
+      case 3:
+        parts.push('sanbyaku ')
+        break
+      case 4:
+        parts.push('yonhyaku ')
+        break
+      case 5:
+        parts.push('gohyaku ')
+        break
+      case 6:
+        parts.push('roppyaku ')
+        break
+      case 7:
+        parts.push('nanahyaku ')
+        break
+      case 8:
+        parts.push('happyaku ')
+        break
+      case 9:
+        parts.push('kyuuhyaku ')
+        break
     }
   }
 
@@ -163,19 +199,35 @@ function convertToRomaji(num: number, chyou: boolean = false): string {
     switch (tens) {
       case 1:
         if (chyou && ones === 0) {
-          parts.push("juc") // Special case for 兆 (chou)
+          parts.push('juc') // Special case for 兆 (chou)
         } else {
-          parts.push("juu ")
+          parts.push('juu ')
         }
         break
-      case 2: parts.push("nijuu "); break
-      case 3: parts.push("sanjuu "); break
-      case 4: parts.push("yonjuu "); break
-      case 5: parts.push("gojuu "); break
-      case 6: parts.push("rokujuu "); break
-      case 7: parts.push("nanajuu "); break
-      case 8: parts.push("hachijuu "); break
-      case 9: parts.push("kyuujuu "); break
+      case 2:
+        parts.push('nijuu ')
+        break
+      case 3:
+        parts.push('sanjuu ')
+        break
+      case 4:
+        parts.push('yonjuu ')
+        break
+      case 5:
+        parts.push('gojuu ')
+        break
+      case 6:
+        parts.push('rokujuu ')
+        break
+      case 7:
+        parts.push('nanajuu ')
+        break
+      case 8:
+        parts.push('hachijuu ')
+        break
+      case 9:
+        parts.push('kyuujuu ')
+        break
     }
   }
 
@@ -184,29 +236,43 @@ function convertToRomaji(num: number, chyou: boolean = false): string {
     switch (ones) {
       case 1:
         if (chyou) {
-          parts.push("ic") // Special case for 兆 (chou)
+          parts.push('ic') // Special case for 兆 (chou)
         } else {
-          parts.push("ichi")
+          parts.push('ichi')
         }
         break
-      case 2: parts.push("ni"); break
-      case 3: parts.push("san"); break
-      case 4: parts.push("yon"); break
-      case 5: parts.push("go"); break
-      case 6: parts.push("roku"); break
-      case 7: parts.push("nana"); break
+      case 2:
+        parts.push('ni')
+        break
+      case 3:
+        parts.push('san')
+        break
+      case 4:
+        parts.push('yon')
+        break
+      case 5:
+        parts.push('go')
+        break
+      case 6:
+        parts.push('roku')
+        break
+      case 7:
+        parts.push('nana')
+        break
       case 8:
         if (chyou) {
-          parts.push("hac") // Special case for 兆 (chou)
+          parts.push('hac') // Special case for 兆 (chou)
         } else {
-          parts.push("hachi")
+          parts.push('hachi')
         }
         break
-      case 9: parts.push("kyuu"); break
+      case 9:
+        parts.push('kyuu')
+        break
     }
   }
 
-  return parts.join("")
+  return parts.join('')
 }
 
 /**
@@ -219,57 +285,103 @@ function romajiToHiragana(romaji: string): string {
   // Comprehensive mapping for Japanese numbers and common patterns
   const hiraganaMap: { [key: string]: string } = {
     // Basic numbers (1-10)
-    'ichi': 'いち', 'ni': 'に', 'san': 'さん', 'yon': 'よん', 'go': 'ご',
-    'roku': 'ろく', 'nana': 'なな', 'hachi': 'はち', 'kyuu': 'きゅう',
-    'shichi': 'しち', // Alternative reading for 7 (used in months)
-    'shi': 'し', // Used for month 4
-    
+    ichi: 'いち',
+    ni: 'に',
+    san: 'さん',
+    yon: 'よん',
+    go: 'ご',
+    roku: 'ろく',
+    nana: 'なな',
+    hachi: 'はち',
+    kyuu: 'きゅう',
+    shichi: 'しち', // Alternative reading for 7 (used in months)
+    shi: 'し', // Used for month 4
+
     // Individual syllables for counter readings
-    'ro': 'ろ', 'ha': 'は', 'ju': 'じゅ', 'juu': 'じゅう',
-    
+    ro: 'ろ',
+    ha: 'は',
+    ju: 'じゅ',
+    juu: 'じゅう',
+
     // Tens (10-90)
-    'nijuu': 'にじゅう', 'sanjuu': 'さんじゅう', 'yonjuu': 'よんじゅう',
-    'gojuu': 'ごじゅう', 'rokujuu': 'ろくじゅう', 'nanajuu': 'ななじゅう',
-    'hachijuu': 'はちじゅう', 'kyuujuu': 'きゅうじゅう',
-    
+    nijuu: 'にじゅう',
+    sanjuu: 'さんじゅう',
+    yonjuu: 'よんじゅう',
+    gojuu: 'ごじゅう',
+    rokujuu: 'ろくじゅう',
+    nanajuu: 'ななじゅう',
+    hachijuu: 'はちじゅう',
+    kyuujuu: 'きゅうじゅう',
+
     // Hundreds (100-900)
-    'hyaku': 'ひゃく', 'nihyaku': 'にひゃく', 'sanbyaku': 'さんびゃく', 'yonhyaku': 'よんひゃく',
-    'gohyaku': 'ごひゃく', 'roppyaku': 'ろっぴゃく', 'nanahyaku': 'ななひゃく',
-    'happyaku': 'はっぴゃく', 'kyuuhyaku': 'きゅうひゃく',
-    
+    hyaku: 'ひゃく',
+    nihyaku: 'にひゃく',
+    sanbyaku: 'さんびゃく',
+    yonhyaku: 'よんひゃく',
+    gohyaku: 'ごひゃく',
+    roppyaku: 'ろっぴゃく',
+    nanahyaku: 'ななひゃく',
+    happyaku: 'はっぴゃく',
+    kyuuhyaku: 'きゅうひゃく',
+
     // Thousands (1000-9000)
-    'sen': 'せん', 'nisen': 'にせん', 'sanzen': 'さんぜん', 'yonsen': 'よんせん',
-    'gosen': 'ごせん', 'rokusen': 'ろくせん', 'nanasen': 'ななせん',
-    'hassen': 'はっせん', 'kyuusen': 'きゅうせん',
-    
+    sen: 'せん',
+    nisen: 'にせん',
+    sanzen: 'さんぜん',
+    yonsen: 'よんせん',
+    gosen: 'ごせん',
+    rokusen: 'ろくせん',
+    nanasen: 'ななせん',
+    hassen: 'はっせん',
+    kyuusen: 'きゅうせん',
+
     // Large numbers (万, 億, 兆)
-    'mann': 'まん', 'oku': 'おく', 'chou': 'ちょう',
-    
+    mann: 'まん',
+    oku: 'おく',
+    chou: 'ちょう',
+
     // Date/time units
-    'nen': 'ねん', 'gatsu': 'がつ', 'nichi': 'にち', 'ji': 'じ',
-    'fun': 'ふん', 'byou': 'びょう',
-    
+    nen: 'ねん',
+    gatsu: 'がつ',
+    nichi: 'にち',
+    ji: 'じ',
+    fun: 'ふん',
+    byou: 'びょう',
+
     // Special day readings (1st-10th, 20th)
-    'tsuitachi': 'ついたち', 'futsuka': 'ふつか', 'mikka': 'みっか',
-    'yokka': 'よっか', 'itsuka': 'いつか', 'muika': 'むいか',
-    'nanoka': 'なのか', 'youka': 'ようか', 'kokonoka': 'ここのか',
-    'tooka': 'とおか', 'hatsuka': 'はつか',
-    
+    tsuitachi: 'ついたち',
+    futsuka: 'ふつか',
+    mikka: 'みっか',
+    yokka: 'よっか',
+    itsuka: 'いつか',
+    muika: 'むいか',
+    nanoka: 'なのか',
+    youka: 'ようか',
+    kokonoka: 'ここのか',
+    tooka: 'とおか',
+    hatsuka: 'はつか',
+
     // Basic counters (fallback patterns)
-    'hon': 'ほん', 'mai': 'まい', 'tsu': 'つ', 'ko': 'こ',
-    'hiki': 'ひき', 'sai': 'さい', 'satsu': 'さつ', 'en': 'えん'
+    hon: 'ほん',
+    mai: 'まい',
+    tsu: 'つ',
+    ko: 'こ',
+    hiki: 'ひき',
+    sai: 'さい',
+    satsu: 'さつ',
+    en: 'えん',
   }
-  
+
   // Create a comprehensive regex pattern to replace all romaji with hiragana
   let result = romaji
-  
+
   // Handle special concatenated patterns (before word boundaries)
   // Order matters - longer patterns first to avoid partial matches
   const specialPatterns = [
     // Special day patterns for dates ending in 4 (FIRST to avoid partial matches)
     { pattern: /juuyokka/g, replacement: 'じゅうよっか' },
     { pattern: /nijuu yokka/g, replacement: 'にじゅうよっか' },
-    
+
     // Special minute patterns (FIRST to avoid partial matches)
     { pattern: /juuippun/g, replacement: 'じゅういっぷん' },
     { pattern: /nijuuippun/g, replacement: 'にじゅういっぷん' },
@@ -286,14 +398,14 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /nijuuhappun/g, replacement: 'にじゅうはっぷん' },
     { pattern: /nijuppun/g, replacement: 'にじゅっぷん' },
     { pattern: /sanjuppun/g, replacement: 'さんじゅっぷん' },
-    
+
     { pattern: /ippun/g, replacement: 'いっぷん' },
     { pattern: /sanpun/g, replacement: 'さんぷん' },
     { pattern: /yonpun/g, replacement: 'よんぷん' },
     { pattern: /roppun/g, replacement: 'ろっぷん' },
     { pattern: /happun/g, replacement: 'はっぷん' },
     { pattern: /juppun/g, replacement: 'じゅっぷん' },
-    
+
     // Most specific counter patterns FIRST to avoid partial matches
     // Single word counter patterns (no spaces)
     { pattern: /juuippon/g, replacement: 'じゅういっぽん' },
@@ -306,7 +418,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /nijuuhappon/g, replacement: 'にじゅうはっぽん' },
     { pattern: /nijuppon/g, replacement: 'にじゅっぽん' },
     { pattern: /sanjuppon/g, replacement: 'さんじゅっぽん' },
-    
+
     { pattern: /ippon/g, replacement: 'いっぽん' },
     { pattern: /sanbon/g, replacement: 'さんぼん' },
     { pattern: /roppon/g, replacement: 'ろっぽん' },
@@ -317,7 +429,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /gohon/g, replacement: 'ごほん' },
     { pattern: /nanahon/g, replacement: 'ななほん' },
     { pattern: /kyuuhon/g, replacement: 'きゅうほん' },
-    
+
     // Ko counter patterns
     { pattern: /juuikko/g, replacement: 'じゅういっこ' },
     { pattern: /nijuuikko/g, replacement: 'にじゅういっこ' },
@@ -327,7 +439,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /nijuuhakko/g, replacement: 'にじゅうはっこ' },
     { pattern: /nijukko/g, replacement: 'にじゅっこ' },
     { pattern: /sanjukko/g, replacement: 'さんじゅっこ' },
-    
+
     { pattern: /ikko/g, replacement: 'いっこ' },
     { pattern: /rokko/g, replacement: 'ろっこ' },
     { pattern: /hakko/g, replacement: 'はっこ' },
@@ -338,7 +450,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /goko/g, replacement: 'ごこ' },
     { pattern: /nanako/g, replacement: 'ななこ' },
     { pattern: /kyuuko/g, replacement: 'きゅうこ' },
-    
+
     // Hiki counter patterns
     { pattern: /juuippiki/g, replacement: 'じゅういっぴき' },
     { pattern: /nijuuippiki/g, replacement: 'にじゅういっぴき' },
@@ -350,7 +462,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /nijuuhappiki/g, replacement: 'にじゅうはっぴき' },
     { pattern: /nijuppiki/g, replacement: 'にじゅっぴき' },
     { pattern: /sanjuppiki/g, replacement: 'さんじゅっぴき' },
-    
+
     { pattern: /ippiki/g, replacement: 'いっぴき' },
     { pattern: /sanbiki/g, replacement: 'さんびき' },
     { pattern: /roppiki/g, replacement: 'ろっぴき' },
@@ -361,13 +473,13 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /gohiki/g, replacement: 'ごひき' },
     { pattern: /nanahiki/g, replacement: 'ななひき' },
     { pattern: /kyuuhiki/g, replacement: 'きゅうひき' },
-    
+
     // Sai counter patterns
     { pattern: /juuissai/g, replacement: 'じゅういっさい' },
     { pattern: /nijuuissai/g, replacement: 'にじゅういっさい' },
     { pattern: /juuhassai/g, replacement: 'じゅうはっさい' },
     { pattern: /nijuuhassai/g, replacement: 'にじゅうはっさい' },
-    
+
     { pattern: /issai/g, replacement: 'いっさい' },
     { pattern: /hassai/g, replacement: 'はっさい' },
     { pattern: /nisai/g, replacement: 'にさい' },
@@ -378,7 +490,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /nanasai/g, replacement: 'ななさい' },
     { pattern: /kyuusai/g, replacement: 'きゅうさい' },
     { pattern: /jusai/g, replacement: 'じゅさい' },
-    
+
     // Satsu counter patterns
     { pattern: /juuissatsu/g, replacement: 'じゅういっさつ' },
     { pattern: /nijuuissatsu/g, replacement: 'にじゅういっさつ' },
@@ -386,7 +498,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /nijuuhassatsu/g, replacement: 'にじゅうはっさつ' },
     { pattern: /nijussatsu/g, replacement: 'にじゅっさつ' },
     { pattern: /sanjussatsu/g, replacement: 'さんじゅっさつ' },
-    
+
     { pattern: /issatsu/g, replacement: 'いっさつ' },
     { pattern: /hassatsu/g, replacement: 'はっさつ' },
     { pattern: /jussatsu/g, replacement: 'じゅっさつ' },
@@ -397,11 +509,11 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /rokusatsu/g, replacement: 'ろくさつ' },
     { pattern: /nanasatsu/g, replacement: 'ななさつ' },
     { pattern: /kyuusatsu/g, replacement: 'きゅうさつ' },
-    
+
     // Yen counter patterns
     { pattern: /juuyoen/g, replacement: 'じゅうよえん' },
     { pattern: /nijuuyoen/g, replacement: 'にじゅうよえん' },
-    
+
     { pattern: /yoen/g, replacement: 'よえん' },
     { pattern: /ichien/g, replacement: 'いちえん' },
     { pattern: /nien/g, replacement: 'にえん' },
@@ -412,7 +524,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /hachien/g, replacement: 'はちえん' },
     { pattern: /kyuuen/g, replacement: 'きゅうえん' },
     { pattern: /juuen/g, replacement: 'じゅうえん' },
-    
+
     // Mai counter patterns
     { pattern: /ichimai/g, replacement: 'いちまい' },
     { pattern: /nimai/g, replacement: 'にまい' },
@@ -424,7 +536,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /hachimai/g, replacement: 'はちまい' },
     { pattern: /kyuumai/g, replacement: 'きゅうまい' },
     { pattern: /jumai/g, replacement: 'じゅまい' },
-    
+
     // General tsu counter patterns
     { pattern: /hitotsu/g, replacement: 'ひとつ' },
     { pattern: /futatsu/g, replacement: 'ふたつ' },
@@ -433,11 +545,11 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /itsutsu/g, replacement: 'いつつ' },
     { pattern: /muttsu/g, replacement: 'むっつ' },
     { pattern: /nanatsu/g, replacement: 'ななつ' },
-    { pattern: /youtsu/g, replacement: 'やっつ' },
+    { pattern: /yattsu/g, replacement: 'やっつ' },
     { pattern: /kokonotsu/g, replacement: 'ここのつ' },
     { pattern: /too/g, replacement: 'とお' },
     { pattern: /hatachi/g, replacement: 'はたち' },
-    
+
     // THEN general patterns (these must come AFTER specific counter patterns)
     { pattern: /ppon/g, replacement: 'っぽん' },
     { pattern: /bon/g, replacement: 'ぼん' },
@@ -448,7 +560,7 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /assai/g, replacement: 'あっさい' },
     { pattern: /ssatsu/g, replacement: 'っさつ' },
     { pattern: /oen/g, replacement: 'おえん' },
-    
+
     // Space-separated counter patterns (at the end with spaces handled)
     { pattern: / hon/g, replacement: 'ほん' },
     { pattern: / mai/g, replacement: 'まい' },
@@ -459,7 +571,6 @@ function romajiToHiragana(romaji: string): string {
     { pattern: / en/g, replacement: 'えん' },
     { pattern: / tsu/g, replacement: 'つ' },
 
-    
     // Number patterns
     { pattern: /roku mann/g, replacement: 'ろくまん' }, // Handle "roku mann" with space
     { pattern: /rokumann/g, replacement: 'ろくまん' }, // Handle roku mann specifically
@@ -495,37 +606,46 @@ function romajiToHiragana(romaji: string): string {
     { pattern: /juu/g, replacement: 'じゅう' },
     { pattern: /mann/g, replacement: 'まん' },
     { pattern: /sen/g, replacement: 'せん' },
+    { pattern: /roku/g, replacement: 'ろく' }, // Handle roku before oku to avoid partial matches
     { pattern: /oku/g, replacement: 'おく' },
-    { pattern: /chou/g, replacement: 'ちょう' }
+    { pattern: /chou/g, replacement: 'ちょう' },
   ]
-  
+
   // Apply special patterns first (longer patterns to avoid partial matches)
   specialPatterns.forEach(({ pattern, replacement }) => {
     result = result.replace(pattern, replacement)
   })
-  
+
   // Then replace remaining word-boundary patterns
   Object.entries(hiraganaMap).forEach(([romajiPattern, hiragana]) => {
     const regex = new RegExp(`\\b${romajiPattern}\\b`, 'g')
     result = result.replace(regex, hiragana)
   })
-  
+
   // Clean up any leftover characters or numbers
   result = result.replace(/[0-9]/g, '') // Remove any numbers
   result = result.replace(/\s+/g, '') // Remove extra spaces
-  
+
   // Handle any remaining individual syllables that weren't caught by patterns
   const remainingSyllables: { [key: string]: string } = {
-    'ro': 'ろ', 'ha': 'は', 'ju': 'じゅ', 'ni': 'に', 'san': 'さん', 'yon': 'よん',
-    'go': 'ご', 'nana': 'なな', 'hachi': 'はち', 'kyuu': 'きゅう'
+    ro: 'ろ',
+    ha: 'は',
+    ju: 'じゅ',
+    ni: 'に',
+    san: 'さん',
+    yon: 'よん',
+    go: 'ご',
+    nana: 'なな',
+    hachi: 'はち',
+    kyuu: 'きゅう',
   }
-  
+
   Object.entries(remainingSyllables).forEach(([romaji, hiragana]) => {
     result = result.replace(new RegExp(`\\b${romaji}\\b`, 'g'), hiragana)
   })
-  
+
   result = result.replace(/[a-zA-Z]/g, '') // Remove any remaining letters
-  
+
   return result
 }
 
@@ -535,9 +655,13 @@ function romajiToHiragana(romaji: string): string {
  * @param num - Number to convert
  * @returns Object with kanji, furigana, and romaji readings
  */
-export function convertNumberToJapanese(num: number): { kanji: string, furigana: string, romaji: string } {
+export function convertNumberToJapanese(num: number): {
+  kanji: string
+  furigana: string
+  romaji: string
+} {
   if (num > 9999999999999999 || num < 1) {
-    return { kanji: "", furigana: "", romaji: "" }
+    return { kanji: '', furigana: '', romaji: '' }
   }
 
   const parts: number[] = []
@@ -548,8 +672,8 @@ export function convertNumberToJapanese(num: number): { kanji: string, furigana:
     tmp = Math.floor(tmp / 10000)
   }
 
-  let kanji = ""
-  let romaji = ""
+  let kanji = ''
+  let romaji = ''
 
   for (let k = 0; k < parts.length; k++) {
     if (k === 0 && parts[k] !== 0) {
@@ -558,16 +682,16 @@ export function convertNumberToJapanese(num: number): { kanji: string, furigana:
       kanji = parts[k].toString() + kanji
     } else if (k === 1 && parts[k] !== 0) {
       const rPart = convertToRomaji(parts[k], false)
-      romaji = rPart + " mann " + romaji // Add space before mann
-      kanji = parts[k].toString() + "万" + kanji
+      romaji = rPart + ' mann ' + romaji // Add space before mann
+      kanji = parts[k].toString() + '万' + kanji
     } else if (k === 2 && parts[k] !== 0) {
       const rPart = convertToRomaji(parts[k], false)
-      romaji = rPart + " oku " + romaji // Add space before oku
-      kanji = parts[k].toString() + "億" + kanji
+      romaji = rPart + ' oku ' + romaji // Add space before oku
+      kanji = parts[k].toString() + '億' + kanji
     } else if (k === 3 && parts[k] !== 0) {
       const rPart = convertToRomaji(parts[k], true)
-      romaji = rPart + " chou " + romaji // Add space before chou
-      kanji = parts[k].toString() + "兆" + kanji
+      romaji = rPart + ' chou ' + romaji // Add space before chou
+      kanji = parts[k].toString() + '兆' + kanji
     }
   }
 
@@ -589,56 +713,63 @@ export function convertNumberToJapanese(num: number): { kanji: string, furigana:
  * @param components - Which date components to include in the reading
  * @returns Object with kanji, furigana, and romaji readings
  */
-export function convertDateToJapanese(date: { year: number, month: number, day: number, hour: number, minute: number, second: number }, components: ('year' | 'month' | 'day' | 'hour' | 'minute' | 'second')[]): { kanji: string, furigana: string, romaji: string } {
+export function convertDateToJapanese(
+  date: { year: number; month: number; day: number; hour: number; minute: number; second: number },
+  components: ('year' | 'month' | 'day' | 'hour' | 'minute' | 'second')[],
+): { kanji: string; furigana: string; romaji: string } {
   const parts: string[] = []
   const romajiParts: string[] = []
 
   // Year - use regular number reading + 年
   if (components.includes('year') && date.year > 0) {
     const yearReading = convertNumberToJapanese(date.year)
-    parts.push(yearReading.kanji + "年")
-    romajiParts.push(yearReading.romaji + " nen")
+    parts.push(yearReading.kanji + '年')
+    romajiParts.push(yearReading.romaji + ' nen')
   }
 
   // Month - use special month readings (some months have different pronunciations)
   if (components.includes('month') && date.month > 0) {
     const monthRomaji = convertMonthToRomaji(date.month)
-    const monthKanji = date.month.toString().padStart(2, '0') + "月"
+    const monthKanji = date.month.toString().padStart(2, '0') + '月'
     parts.push(monthKanji)
-    romajiParts.push(monthRomaji + " gatsu")
+    romajiParts.push(monthRomaji + ' gatsu')
   }
 
   // Day - use special day readings (days of the month have unique pronunciations)
   if (components.includes('day') && date.day > 0) {
     const dayRomaji = convertDayToRomaji(date.day)
-    parts.push(date.day.toString().padStart(2, '0') + "日")
+    parts.push(date.day.toString().padStart(2, '0') + '日')
     romajiParts.push(dayRomaji)
   }
 
   // Time components (hour, minute, second)
-  if (components.includes('hour') || components.includes('minute') || components.includes('second')) {
+  if (
+    components.includes('hour') ||
+    components.includes('minute') ||
+    components.includes('second')
+  ) {
     if (components.includes('hour') && date.hour > 0) {
       const hourReading = convertNumberToJapanese(date.hour)
-      parts.push(hourReading.kanji + "時")
-      romajiParts.push(hourReading.romaji + " ji")
+      parts.push(hourReading.kanji + '時')
+      romajiParts.push(hourReading.romaji + ' ji')
     }
-    
+
     if (components.includes('minute') && date.minute > 0) {
       const minuteRomaji = convertMinuteToRomaji(date.minute)
-      parts.push(date.minute.toString() + "分")
+      parts.push(date.minute.toString() + '分')
       romajiParts.push(minuteRomaji)
     }
-    
+
     if (components.includes('second') && date.second > 0) {
       const secondReading = convertNumberToJapanese(date.second)
-      parts.push(secondReading.kanji + "秒")
-      romajiParts.push(secondReading.romaji + " byou")
+      parts.push(secondReading.kanji + '秒')
+      romajiParts.push(secondReading.romaji + ' byou')
     }
   }
 
-  const kanji = parts.join("")
-  const romaji = romajiParts.join(" ")
-  
+  const kanji = parts.join('')
+  const romaji = romajiParts.join(' ')
+
   // Generate proper furigana - only the reading, not the kanji
   const furigana = romajiToHiragana(romaji)
 
@@ -653,19 +784,32 @@ export function convertDateToJapanese(date: { year: number, month: number, day: 
  */
 function convertMonthToRomaji(month: number): string {
   switch (month) {
-    case 1: return "ichi"
-    case 2: return "ni"
-    case 3: return "san"
-    case 4: return "shi" // Use shi instead of yon for April
-    case 5: return "go"
-    case 6: return "roku"
-    case 7: return "shichi" // Use shichi instead of nana for months
-    case 8: return "hachi"
-    case 9: return "kyuu"
-    case 10: return "juu"
-    case 11: return "juuichi"
-    case 12: return "juuni"
-    default: return month.toString()
+    case 1:
+      return 'ichi'
+    case 2:
+      return 'ni'
+    case 3:
+      return 'san'
+    case 4:
+      return 'shi' // Use shi instead of yon for April
+    case 5:
+      return 'go'
+    case 6:
+      return 'roku'
+    case 7:
+      return 'shichi' // Use shichi instead of nana for months
+    case 8:
+      return 'hachi'
+    case 9:
+      return 'kyuu'
+    case 10:
+      return 'juu'
+    case 11:
+      return 'juuichi'
+    case 12:
+      return 'juuni'
+    default:
+      return month.toString()
   }
 }
 
@@ -678,41 +822,41 @@ function convertMonthToRomaji(month: number): string {
 function convertMinuteToRomaji(minute: number): string {
   // Get the base number reading first
   const baseNumberReading = convertNumberToJapanese(minute)
-  
+
   // Apply special minute reading rules based on the last digit
   if (minute === 1) {
-    return "ippun"
+    return 'ippun'
   } else if (minute === 3) {
-    return "sanpun"
+    return 'sanpun'
   } else if (minute === 4) {
-    return "yonpun"
+    return 'yonpun'
   } else if (minute === 6) {
-    return "roppun"
+    return 'roppun'
   } else if (minute === 8) {
-    return "happun"
+    return 'happun'
   } else if (minute === 10) {
-    return "juppun"
+    return 'juppun'
   } else if (minute % 10 === 1) {
     // For numbers ending in 1 (11, 21, 31, etc.), replace the final "ichi" with "ippun"
-    return baseNumberReading.romaji.replace(/\bichi$/, "ippun")
+    return baseNumberReading.romaji.replace(/\bichi$/, 'ippun')
   } else if (minute % 10 === 3) {
     // For numbers ending in 3 (13, 23, 33, etc.), replace the final "san" with "sanpun"
-    return baseNumberReading.romaji.replace(/\bsan$/, "sanpun")
+    return baseNumberReading.romaji.replace(/\bsan$/, 'sanpun')
   } else if (minute % 10 === 4) {
     // For numbers ending in 4 (14, 24, 34, etc.), replace the final "yon" with "yonpun"
-    return baseNumberReading.romaji.replace(/\byon$/, "yonpun")
+    return baseNumberReading.romaji.replace(/\byon$/, 'yonpun')
   } else if (minute % 10 === 6) {
     // For numbers ending in 6 (16, 26, 36, etc.), replace the final "roku" with "roppun"
-    return baseNumberReading.romaji.replace(/\broku$/, "roppun")
+    return baseNumberReading.romaji.replace(/\broku$/, 'roppun')
   } else if (minute % 10 === 8) {
     // For numbers ending in 8 (18, 28, 38, etc.), replace the final "hachi" with "happun"
-    return baseNumberReading.romaji.replace(/\bhachi$/, "happun")
+    return baseNumberReading.romaji.replace(/\bhachi$/, 'happun')
   } else if (minute % 10 === 0 && minute > 10) {
     // For numbers ending in 0 (20, 30, etc.), add "ppun" after the base
-    return baseNumberReading.romaji + "ppun"
+    return baseNumberReading.romaji + 'ppun'
   } else {
     // For all other numbers (2, 5, 7, 9, 12, 15, 17, 19, etc.), just add "fun"
-    return baseNumberReading.romaji + " fun"
+    return baseNumberReading.romaji + ' fun'
   }
 }
 
@@ -724,38 +868,70 @@ function convertMinuteToRomaji(minute: number): string {
  */
 function convertDayToRomaji(day: number): string {
   switch (day) {
-    case 1: return "tsuitachi"
-    case 2: return "futsuka"
-    case 3: return "mikka"
-    case 4: return "yokka"
-    case 5: return "itsuka"
-    case 6: return "muika"
-    case 7: return "nanoka"
-    case 8: return "youka"
-    case 9: return "kokonoka"
-    case 10: return "tooka"
-    case 11: return "juuichi nichi"
-    case 12: return "juuni nichi"
-    case 13: return "juusan nichi"
-    case 14: return "juuyokka"
-    case 15: return "juugo nichi"
-    case 16: return "juuroku nichi"
-    case 17: return "juunana nichi"
-    case 18: return "juuhachi nichi"
-    case 19: return "juukyuu nichi"
-    case 20: return "hatsuka"
-    case 21: return "nijuu ichi nichi"
-    case 22: return "nijuu ni nichi"
-    case 23: return "nijuu san nichi"
-    case 24: return "nijuu yokka"
-    case 25: return "nijuu go nichi"
-    case 26: return "nijuu roku nichi"
-    case 27: return "nijuu nana nichi"
-    case 28: return "nijuu hachi nichi"
-    case 29: return "nijuu kyuu nichi"
-    case 30: return "sanjuu nichi"
-    case 31: return "sanjuu ichi nichi"
-    default: return day.toString() + " nichi"
+    case 1:
+      return 'tsuitachi'
+    case 2:
+      return 'futsuka'
+    case 3:
+      return 'mikka'
+    case 4:
+      return 'yokka'
+    case 5:
+      return 'itsuka'
+    case 6:
+      return 'muika'
+    case 7:
+      return 'nanoka'
+    case 8:
+      return 'youka'
+    case 9:
+      return 'kokonoka'
+    case 10:
+      return 'tooka'
+    case 11:
+      return 'juuichi nichi'
+    case 12:
+      return 'juuni nichi'
+    case 13:
+      return 'juusan nichi'
+    case 14:
+      return 'juuyokka'
+    case 15:
+      return 'juugo nichi'
+    case 16:
+      return 'juuroku nichi'
+    case 17:
+      return 'juunana nichi'
+    case 18:
+      return 'juuhachi nichi'
+    case 19:
+      return 'juukyuu nichi'
+    case 20:
+      return 'hatsuka'
+    case 21:
+      return 'nijuu ichi nichi'
+    case 22:
+      return 'nijuu ni nichi'
+    case 23:
+      return 'nijuu san nichi'
+    case 24:
+      return 'nijuu yokka'
+    case 25:
+      return 'nijuu go nichi'
+    case 26:
+      return 'nijuu roku nichi'
+    case 27:
+      return 'nijuu nana nichi'
+    case 28:
+      return 'nijuu hachi nichi'
+    case 29:
+      return 'nijuu kyuu nichi'
+    case 30:
+      return 'sanjuu nichi'
+    case 31:
+      return 'sanjuu ichi nichi'
+    default:
+      return day.toString() + ' nichi'
   }
 }
 
@@ -770,11 +946,14 @@ function convertDayToRomaji(day: number): string {
  * @param counterType - Type of counter (hon, mai, ko, etc.)
  * @returns Object with kanji, furigana, and romaji readings
  */
-export function convertCounter(num: number, counterType: string): { kanji: string, furigana: string, romaji: string } {
-  const counter = AVAILABLE_COUNTERS.find(c => c.id === counterType)
-  
+export function convertCounter(
+  num: number,
+  counterType: string,
+): { kanji: string; furigana: string; romaji: string } {
+  const counter = AVAILABLE_COUNTERS.find((c) => c.id === counterType)
+
   if (!counter) {
-    return { kanji: "", furigana: "", romaji: "" }
+    return { kanji: '', furigana: '', romaji: '' }
   }
 
   let kanji = num.toString() + counter.kanji
@@ -782,181 +961,201 @@ export function convertCounter(num: number, counterType: string): { kanji: strin
   // For most counters, we need to combine the full number reading with counter-specific modifications
   // Get the base number reading first
   const baseNumberReading = convertNumberToJapanese(num)
-  let romaji = ""
+  let romaji = ''
 
   // Apply special counter reading rules based on the last digit and specific numbers
   switch (counterType) {
-    case "hon": // Long objects (本) - bottles, pens, etc.
+    case 'hon': // Long objects (本) - bottles, pens, etc.
       if (num === 1) {
-        romaji = "ippon"
+        romaji = 'ippon'
       } else if (num === 3) {
-        romaji = "sanbon"
+        romaji = 'sanbon'
       } else if (num === 6) {
-        romaji = "roppon"
+        romaji = 'roppon'
       } else if (num === 8) {
-        romaji = "happon"
+        romaji = 'happon'
       } else if (num === 10) {
-        romaji = "juppon"
+        romaji = 'juppon'
       } else if (num % 10 === 1) {
         // For numbers ending in 1 (11, 21, 31, etc.), replace the final "ichi" with "ippon"
-        romaji = baseNumberReading.romaji.replace(/\bichi$/, "ippon")
+        romaji = baseNumberReading.romaji.replace(/\bichi$/, 'ippon')
       } else if (num % 10 === 3) {
         // For numbers ending in 3 (13, 23, 33, etc.), replace the final "san" with "sanbon"
-        romaji = baseNumberReading.romaji.replace(/\bsan$/, "sanbon")
+        romaji = baseNumberReading.romaji.replace(/\bsan$/, 'sanbon')
       } else if (num % 10 === 6) {
         // For numbers ending in 6 (16, 26, 36, etc.), replace the final "roku" with "roppon"
-        romaji = baseNumberReading.romaji.replace(/\broku$/, "roppon")
+        romaji = baseNumberReading.romaji.replace(/\broku$/, 'roppon')
       } else if (num % 10 === 8) {
         // For numbers ending in 8 (18, 28, 38, etc.), replace the final "hachi" with "happon"
-        romaji = baseNumberReading.romaji.replace(/\bhachi$/, "happon")
+        romaji = baseNumberReading.romaji.replace(/\bhachi$/, 'happon')
       } else if (num % 10 === 0 && num > 10) {
         // For numbers ending in 0 (20, 30, etc.), add "ppon" after the base
-        romaji = baseNumberReading.romaji + "ppon"
+        romaji = baseNumberReading.romaji + 'ppon'
       } else {
         // For all other numbers, just add "hon"
-        romaji = baseNumberReading.romaji + " hon"
+        romaji = baseNumberReading.romaji + ' hon'
       }
       break
 
-    case "mai": // Flat objects (枚) - papers, cards, etc.
-      romaji = baseNumberReading.romaji + " mai"
+    case 'mai': // Flat objects (枚) - papers, cards, etc.
+      romaji = baseNumberReading.romaji + ' mai'
       break
 
-    case "ko": // Small objects (個) - apples, balls, etc.
+    case 'ko': // Small objects (個) - apples, balls, etc.
       if (num === 1) {
-        romaji = "ikko"
+        romaji = 'ikko'
       } else if (num === 6) {
-        romaji = "rokko"
+        romaji = 'rokko'
       } else if (num === 8) {
-        romaji = "hakko"
+        romaji = 'hakko'
       } else if (num === 10) {
-        romaji = "jukko"
+        romaji = 'jukko'
       } else if (num % 10 === 1) {
         // For numbers ending in 1, replace "ichi" with "ikko"
-        romaji = baseNumberReading.romaji.replace(/\bichi$/, "ikko")
+        romaji = baseNumberReading.romaji.replace(/\bichi$/, 'ikko')
       } else if (num % 10 === 6) {
         // For numbers ending in 6, replace "roku" with "rokko"
-        romaji = baseNumberReading.romaji.replace(/\broku$/, "rokko")
+        romaji = baseNumberReading.romaji.replace(/\broku$/, 'rokko')
       } else if (num % 10 === 8) {
         // For numbers ending in 8, replace "hachi" with "hakko"
-        romaji = baseNumberReading.romaji.replace(/\bhachi$/, "hakko")
+        romaji = baseNumberReading.romaji.replace(/\bhachi$/, 'hakko')
       } else if (num % 10 === 0 && num > 10) {
         // For numbers ending in 0, add "kko"
-        romaji = baseNumberReading.romaji + "kko"
+        romaji = baseNumberReading.romaji + 'kko'
       } else {
         // For all other numbers, just add "ko"
-        romaji = baseNumberReading.romaji + " ko"
+        romaji = baseNumberReading.romaji + ' ko'
       }
       break
 
-    case "tsu": // General items (つ) - these have completely different readings for 1-10
+    case 'tsu': // General items (つ) - these have completely different readings for 1-10
       switch (num) {
-        case 1: romaji = "hitotsu"; break
-        case 2: romaji = "futatsu"; break
-        case 3: romaji = "mittsu"; break
-        case 4: romaji = "yottsu"; break
-        case 5: romaji = "itsutsu"; break
-        case 6: romaji = "muttsu"; break
-        case 7: romaji = "nanatsu"; break
-        case 8: romaji = "youtsu"; break
-        case 9: romaji = "kokonotsu"; break
-        case 10: romaji = "too"; break
-        default: 
+        case 1:
+          romaji = 'hitotsu'
+          break
+        case 2:
+          romaji = 'futatsu'
+          break
+        case 3:
+          romaji = 'mittsu'
+          break
+        case 4:
+          romaji = 'yottsu'
+          break
+        case 5:
+          romaji = 'itsutsu'
+          break
+        case 6:
+          romaji = 'muttsu'
+          break
+        case 7:
+          romaji = 'nanatsu'
+          break
+        case 8:
+          romaji = 'yattsu'
+          break
+        case 9:
+          romaji = 'kokonotsu'
+          break
+        case 10:
+          romaji = 'too'
+          break
+        default:
           // For numbers > 10, use regular number + tsu
-          romaji = baseNumberReading.romaji + " tsu"
+          romaji = baseNumberReading.romaji + ' tsu'
       }
       break
 
-    case "hiki": // Small animals (匹) - cats, dogs, etc.
+    case 'hiki': // Small animals (匹) - cats, dogs, etc.
       if (num === 1) {
-        romaji = "ippiki"
+        romaji = 'ippiki'
       } else if (num === 3) {
-        romaji = "sanbiki"
+        romaji = 'sanbiki'
       } else if (num === 6) {
-        romaji = "roppiki"
+        romaji = 'roppiki'
       } else if (num === 8) {
-        romaji = "happiki"
+        romaji = 'happiki'
       } else if (num === 10) {
-        romaji = "juppiki"
+        romaji = 'juppiki'
       } else if (num % 10 === 1) {
         // For numbers ending in 1, replace "ichi" with "ippiki"
-        romaji = baseNumberReading.romaji.replace(/\bichi$/, "ippiki")
+        romaji = baseNumberReading.romaji.replace(/\bichi$/, 'ippiki')
       } else if (num % 10 === 3) {
         // For numbers ending in 3, replace "san" with "sanbiki"
-        romaji = baseNumberReading.romaji.replace(/\bsan$/, "sanbiki")
+        romaji = baseNumberReading.romaji.replace(/\bsan$/, 'sanbiki')
       } else if (num % 10 === 6) {
         // For numbers ending in 6, replace "roku" with "roppiki"
-        romaji = baseNumberReading.romaji.replace(/\broku$/, "roppiki")
+        romaji = baseNumberReading.romaji.replace(/\broku$/, 'roppiki')
       } else if (num % 10 === 8) {
         // For numbers ending in 8, replace "hachi" with "happiki"
-        romaji = baseNumberReading.romaji.replace(/\bhachi$/, "happiki")
+        romaji = baseNumberReading.romaji.replace(/\bhachi$/, 'happiki')
       } else if (num % 10 === 0 && num > 10) {
         // For numbers ending in 0, add "ppiki"
-        romaji = baseNumberReading.romaji + "ppiki"
+        romaji = baseNumberReading.romaji + 'ppiki'
       } else {
         // For all other numbers, just add "hiki"
-        romaji = baseNumberReading.romaji + " hiki"
+        romaji = baseNumberReading.romaji + ' hiki'
       }
       break
 
-    case "sai": // Age (歳)
+    case 'sai': // Age (歳)
       if (num === 20) {
-        romaji = "hatachi"
+        romaji = 'hatachi'
       } else if (num === 1) {
-        romaji = "issai"
+        romaji = 'issai'
       } else if (num === 8) {
-        romaji = "hassai"
+        romaji = 'hassai'
       } else if (num % 10 === 1) {
         // For numbers ending in 1, replace "ichi" with "issai"
-        romaji = baseNumberReading.romaji.replace(/\bichi$/, "issai")
+        romaji = baseNumberReading.romaji.replace(/\bichi$/, 'issai')
       } else if (num % 10 === 8) {
         // For numbers ending in 8, replace "hachi" with "hassai"
-        romaji = baseNumberReading.romaji.replace(/\bhachi$/, "hassai")
+        romaji = baseNumberReading.romaji.replace(/\bhachi$/, 'hassai')
       } else {
         // For all other numbers, just add "sai"
-        romaji = baseNumberReading.romaji + " sai"
+        romaji = baseNumberReading.romaji + ' sai'
       }
       break
 
-    case "satsu": // Books (冊)
+    case 'satsu': // Books (冊)
       if (num === 1) {
-        romaji = "issatsu"
+        romaji = 'issatsu'
       } else if (num === 8) {
-        romaji = "hassatsu"
+        romaji = 'hassatsu'
       } else if (num === 10) {
-        romaji = "jussatsu"
+        romaji = 'jussatsu'
       } else if (num % 10 === 1) {
         // For numbers ending in 1, replace "ichi" with "issatsu"
-        romaji = baseNumberReading.romaji.replace(/\bichi$/, "issatsu")
+        romaji = baseNumberReading.romaji.replace(/\bichi$/, 'issatsu')
       } else if (num % 10 === 8) {
         // For numbers ending in 8, replace "hachi" with "hassatsu"
-        romaji = baseNumberReading.romaji.replace(/\bhachi$/, "hassatsu")
+        romaji = baseNumberReading.romaji.replace(/\bhachi$/, 'hassatsu')
       } else if (num % 10 === 0 && num > 10) {
         // For numbers ending in 0, add "ssatsu"
-        romaji = baseNumberReading.romaji + "ssatsu"
+        romaji = baseNumberReading.romaji + 'ssatsu'
       } else {
         // For all other numbers, just add "satsu"
-        romaji = baseNumberReading.romaji + " satsu"
+        romaji = baseNumberReading.romaji + ' satsu'
       }
       break
 
-    case "yen": // Currency (円)
+    case 'yen': // Currency (円)
       if (num % 10 === 4) {
         // For numbers ending in 4, replace "yon" with "yoen"
-        romaji = baseNumberReading.romaji.replace(/\byon$/, "yoen")
+        romaji = baseNumberReading.romaji.replace(/\byon$/, 'yoen')
       } else {
         // For all other numbers, just add "en"
-        romaji = baseNumberReading.romaji + " en"
+        romaji = baseNumberReading.romaji + ' en'
       }
       break
 
     default:
-      romaji = baseNumberReading.romaji + " " + counter.romaji
+      romaji = baseNumberReading.romaji + ' ' + counter.romaji
   }
-  
+
   // Clean up any double spaces
   romaji = romaji.replace(/\s+/g, ' ').trim()
-  
+
   // Generate proper furigana - only the reading, not the kanji
   const furigana = romajiToHiragana(romaji)
 
@@ -973,37 +1172,39 @@ export function convertCounter(num: number, counterType: string): { kanji: strin
  * @param components - Which date components to include
  * @returns Random Date object
  */
-export function generateRandomDate(components: ('year' | 'month' | 'day' | 'hour' | 'minute' | 'second')[]): Date {
+export function generateRandomDate(
+  components: ('year' | 'month' | 'day' | 'hour' | 'minute' | 'second')[],
+): Date {
   const now = new Date()
   const date = new Date()
-  
+
   if (components.includes('year')) {
     // Generate years between 1700 and 2200 (500 year range)
     date.setFullYear(Math.floor(Math.random() * 500) + 1700)
   }
-  
+
   if (components.includes('month')) {
     date.setMonth(Math.floor(Math.random() * 12))
   }
-  
+
   if (components.includes('day')) {
     date.setDate(Math.floor(Math.random() * 28) + 1)
   }
-  
+
   if (components.includes('hour')) {
     date.setHours(Math.floor(Math.random() * 24))
   }
-  
+
   if (components.includes('minute')) {
     // Generate 1-59 minutes to avoid 0 (which has no meaningful reading practice)
     date.setMinutes(Math.floor(Math.random() * 59) + 1)
   }
-  
+
   if (components.includes('second')) {
     // Generate 1-59 seconds to avoid 0 (which has no meaningful reading practice)
     date.setSeconds(Math.floor(Math.random() * 59) + 1)
   }
-  
+
   return date
 }
 
@@ -1015,49 +1216,57 @@ export function generateRandomDate(components: ('year' | 'month' | 'day' | 'hour
  * @param timeFormat - 12-hour or 24-hour format
  * @returns Formatted date string
  */
-export function formatDateForDisplay(date: Date, components: ('year' | 'month' | 'day' | 'hour' | 'minute' | 'second')[], timeFormat: '12-hour' | '24-hour'): string {
+export function formatDateForDisplay(
+  date: Date,
+  components: ('year' | 'month' | 'day' | 'hour' | 'minute' | 'second')[],
+  timeFormat: '12-hour' | '24-hour',
+): string {
   const parts: string[] = []
-  
+
   if (components.includes('year')) {
     parts.push(date.getFullYear().toString() + '年')
   }
-  
+
   if (components.includes('month')) {
     parts.push((date.getMonth() + 1).toString().padStart(2, '0') + '月')
   }
-  
+
   if (components.includes('day')) {
     parts.push(date.getDate().toString().padStart(2, '0') + '日')
   }
-  
-  if (components.includes('hour') || components.includes('minute') || components.includes('second')) {
+
+  if (
+    components.includes('hour') ||
+    components.includes('minute') ||
+    components.includes('second')
+  ) {
     let hours = date.getHours()
     let ampm = ''
-    
+
     if (timeFormat === '12-hour') {
       ampm = hours >= 12 ? 'PM' : 'AM'
       hours = hours % 12
       hours = hours ? hours : 12
     }
-    
+
     const timeParts: string[] = []
-    
+
     if (components.includes('hour')) {
       timeParts.push(hours.toString().padStart(2, '0') + '時')
     }
-    
+
     if (components.includes('minute')) {
       timeParts.push(date.getMinutes().toString().padStart(2, '0') + '分')
     }
-    
+
     if (components.includes('second')) {
       timeParts.push(date.getSeconds().toString().padStart(2, '0') + '秒')
     }
-    
+
     const timeString = timeParts.join('')
     parts.push(ampm ? `${timeString} ${ampm}` : timeString)
   }
-  
+
   return parts.join('')
 }
 
@@ -1077,7 +1286,7 @@ export const AVAILABLE_COUNTERS = [
   { id: 'hiki', kanji: '匹', romaji: 'hiki', english: 'small animals', example: 'cats, dogs' },
   { id: 'sai', kanji: '歳', romaji: 'sai', english: 'age', example: 'years old' },
   { id: 'satsu', kanji: '冊', romaji: 'satsu', english: 'books', example: 'volumes' },
-  { id: 'yen', kanji: '円', romaji: 'en', english: 'currency', example: 'Japanese yen' }
+  { id: 'yen', kanji: '円', romaji: 'en', english: 'currency', example: 'Japanese yen' },
 ] as const
 
 /**
@@ -1101,4 +1310,4 @@ export function generateRandomNumber(minDigits: number, maxDigits: number): stri
   const min = Math.pow(10, digits - 1)
   const max = Math.pow(10, digits) - 1
   return (Math.floor(Math.random() * (max - min + 1)) + min).toString()
-} 
+}

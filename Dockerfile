@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci
+RUN npm install
 
 # Copy the entire project
 COPY . .
@@ -19,31 +19,33 @@ RUN npm run build
 # Verify index.html exists
 RUN ls -l dist/index.html
 
-# Stage 2: Serve the application using a static file server
+# Stage 2: Serve the application using integrated Express server
 FROM node:20-alpine
-
-# Install serve globally
-RUN npm install -g serve
 
 # Set working directory
 WORKDIR /app
 
-# Copy built dist directory
-COPY --from=build /app/dist ./
+# Copy server package files for production dependencies
+COPY server/package*.json ./
 
-# Install a startup script with additional checks
-RUN echo '#!/bin/sh' > /start.sh && \
-    echo 'echo "Starting server on port $PORT"' >> /start.sh && \
-    echo 'echo "Contents of current directory:"' >> /start.sh && \
-    echo 'ls -l' >> /start.sh && \
-    echo 'echo "Checking index.html:"' >> /start.sh && \
-    echo 'cat index.html || echo "index.html not found"' >> /start.sh && \
-    echo 'PORT=${PORT:-8080}' >> /start.sh && \
-    echo 'serve -s . -l tcp://0.0.0.0:$PORT' >> /start.sh && \
-    chmod +x /start.sh
+# Install server dependencies
+RUN npm install --omit=dev
 
-# Default to port 8080
+# Copy built dist directory and server code
+COPY --from=build /app/dist ./dist
+COPY server/server.js ./
+
+# Create non-root user for security
+RUN addgroup -g 1001 -S nodejs
+RUN adduser -S nodejs -u 1001
+USER nodejs
+
+# Expose port 8080 (Cloud Run requirement)
 EXPOSE 8080
 
-# Use the startup script
-CMD ["/start.sh"] 
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD node -e "require('http').get('http://localhost:8080/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"
+
+# Start the integrated server
+CMD ["node", "server.js"] 

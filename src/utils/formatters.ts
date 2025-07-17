@@ -364,7 +364,7 @@ function romajiToHiragana(romaji: string): string {
     // Basic counters (fallback patterns)
     hon: 'ほん',
     mai: 'まい',
-    tsu: 'つ',
+    // tsu: 'つ', // Removed to prevent breaking 'ついたち'
     ko: 'こ',
     hiki: 'ひき',
     sai: 'さい',

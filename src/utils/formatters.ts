@@ -375,6 +375,26 @@ function romajiToHiragana(romaji: string): string {
   // Create a comprehensive regex pattern to replace all romaji with hiragana
   let result = romaji
 
+  // First, handle special day readings (these must be processed before other patterns)
+  const specialDayPatterns = [
+    { pattern: /\btsuitachi\b/g, replacement: 'ついたち' },
+    { pattern: /\bfutsuka\b/g, replacement: 'ふつか' },
+    { pattern: /\bmikka\b/g, replacement: 'みっか' },
+    { pattern: /\byokka\b/g, replacement: 'よっか' },
+    { pattern: /\bitsuka\b/g, replacement: 'いつか' },
+    { pattern: /\bmuika\b/g, replacement: 'むいか' },
+    { pattern: /\bnanoka\b/g, replacement: 'なのか' },
+    { pattern: /\byouka\b/g, replacement: 'ようか' },
+    { pattern: /\bkokonoka\b/g, replacement: 'ここのか' },
+    { pattern: /\btooka\b/g, replacement: 'とおか' },
+    { pattern: /\bhatsuka\b/g, replacement: 'はつか' },
+  ]
+
+  // Apply special day patterns first
+  specialDayPatterns.forEach(({ pattern, replacement }) => {
+    result = result.replace(pattern, replacement)
+  })
+
   // Handle special concatenated patterns (before word boundaries)
   // Order matters - longer patterns first to avoid partial matches
   const specialPatterns = [

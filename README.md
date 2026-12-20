@@ -61,6 +61,13 @@ docker run -p 8080:8080 -e GOOGLE_API_KEY=your_api_key_here kazu-dojo
 
 The app then runs at http://localhost:8080. The container is set up for Google Cloud Run. Read the limits in [TTS_SETUP.md](TTS_SETUP.md#limits) before you put it online.
 
+Every push to `main` that passes the checks is built by GitHub Actions and stored in Artifact Registry, tagged with the short commit hash and `latest`. This doesn't deploy it. To put the newest image online:
+
+```bash
+gcloud run deploy kazu-dojo-vue --project=kazu-dojo --region=us-central1 \
+  --image=us-central1-docker.pkg.dev/kazu-dojo/kazu-dojo-repo/kazu-dojo-vue:latest
+```
+
 ## How the code is organized
 
 - `src/japanese/`: reads and writes numbers, counters and dates. It doesn't depend on Vue.

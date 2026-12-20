@@ -8,7 +8,8 @@ const { general } = useSettingsStore()
 const dialog = useTemplateRef('dialog')
 
 const shortcuts = [
-  { action: 'Show the reading, then move on', key: 'Space' },
+  { action: 'Show the reading, then “Got it”', key: 'Space' },
+  { action: '“Missed it”', key: 'M' },
   { action: 'Listen', key: 'L' },
   { action: 'Open this help', key: '?' },
 ]
@@ -51,8 +52,12 @@ function closeOnBackdrop(event: MouseEvent) {
       <ol class="list-decimal pl-5 space-y-1">
         <li>Read the number or date out loud.</li>
         <li>Show the reading to check yourself.</li>
-        <li>Move on to the next one.</li>
+        <li>Choose “Got it” or “Missed it”.</li>
       </ol>
+      <p>
+        What you miss comes back more often, until you get it right twice. It is the rule that comes
+        back, not the same item: after missing 3本 you may get 13本.
+      </p>
       <p>
         To train your ear instead, look away, press Listen and write down what you hear. The
         settings decide what you get to practice.

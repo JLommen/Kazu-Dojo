@@ -3,6 +3,7 @@ import PracticeStage from '@/components/practice/PracticeStage.vue'
 import { usePractice } from '@/composables/usePractice'
 import { getCounter, readCounter, type CounterId } from '@/japanese/counters'
 import { formatNumber, readNumber } from '@/japanese/numbers'
+import { counterPatterns, numberPatterns } from '@/japanese/patterns'
 import { pickRandom, randomCount, randomDigits } from '@/japanese/random'
 import { useSettingsStore } from '@/stores/settings'
 import NumberSettings from './NumberSettings.vue'
@@ -25,6 +26,9 @@ const practice = usePractice<NumberItem>({
   },
   read({ digits, counter }) {
     return counter ? readCounter(digits, counter) : readNumber(digits)
+  },
+  patternsOf({ digits, counter }) {
+    return counter ? counterPatterns(digits, counter) : numberPatterns(digits)
   },
   regenerateOn: () => [settings.digitRange, settings.counters],
 })

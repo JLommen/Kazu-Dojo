@@ -38,6 +38,8 @@ export interface DateSettings extends ReadingSettings {
 }
 
 const STORAGE_KEY = 'kazu-dojo-settings'
+/** Covers prices and other everyday numbers. */
+const DEFAULT_DIGIT_RANGE: DigitRange = [1, 5]
 const NUMBER_FORMATS: NumberFormat[] = ['jpn', 'fours', 'west', 'none']
 const TIME_FORMATS: TimeFormat[] = ['24-hour', '12-hour']
 
@@ -61,7 +63,7 @@ function asDigitRange(value: unknown): DigitRange {
     const [min, max] = value as DigitRange
     if (min >= 1 && min <= max && max <= MAX_DIGITS) return [min, max]
   }
-  return [1, MAX_DIGITS]
+  return [...DEFAULT_DIGIT_RANGE]
 }
 
 const asReadingSettings = (saved: Saved): ReadingSettings => ({

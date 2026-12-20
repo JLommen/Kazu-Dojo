@@ -22,7 +22,7 @@ describe('parseSettings', () => {
       }),
     )
     expect(number).toMatchObject({
-      digitRange: [1, 16],
+      digitRange: [1, 5],
       format: 'west',
       counters: ['hon'],
       showRomaji: true,

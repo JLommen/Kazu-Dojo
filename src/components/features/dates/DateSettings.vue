@@ -20,7 +20,7 @@ const components: { value: DateComponent; label: string }[] = [
 
 const timeFormats: { value: TimeFormat; label: string; example: string }[] = [
   { value: '24-hour', label: '24-hour', example: '14時' },
-  { value: '12-hour', label: '12-hour', example: '午後02時' },
+  { value: '12-hour', label: '12-hour', example: '午後2時' },
 ]
 
 type ComponentRange = [from: DateComponent, to: DateComponent]

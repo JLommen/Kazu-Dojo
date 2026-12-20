@@ -1,4 +1,4 @@
-import { computed, onUnmounted, reactive, ref, shallowRef } from 'vue'
+import { computed, onUnmounted, reactive, ref, shallowRef, watch } from 'vue'
 import type { Reading } from '@/japanese/reading'
 import { speak, stopSpeech } from '@/services/tts'
 import { usePracticeShortcuts } from './usePracticeShortcuts'
@@ -7,10 +7,12 @@ interface PracticeOptions<T> {
   generate: () => T
   format: (item: T) => string
   read: (item: T) => Reading
+  /** Settings that decide what is generated. Changing them shows a new item right away. */
+  regenerateOn: () => unknown
 }
 
-/** The practice loop: show an item, reveal its reading, play it, move on to the next. */
-export function usePractice<T>({ generate, format, read }: PracticeOptions<T>) {
+/** The practice loop: show an item, reveal its reading, move on to the next. */
+export function usePractice<T>({ generate, format, read, regenerateOn }: PracticeOptions<T>) {
   const item = shallowRef(generate())
   const isRevealed = ref(false)
   const display = computed(() => format(item.value))
@@ -22,21 +24,21 @@ export function usePractice<T>({ generate, format, read }: PracticeOptions<T>) {
     item.value = generate()
   }
 
-  function reveal() {
-    isRevealed.value = true
+  /** Reveals the reading, or moves on if that was already done. */
+  function advance() {
+    if (isRevealed.value) next()
+    else isRevealed.value = true
   }
 
-  function playAudio() {
-    if (isRevealed.value) void speak(reading.value.kana)
+  function listen() {
+    void speak(reading.value.kana)
   }
 
-  usePracticeShortcuts({
-    space: () => (isRevealed.value ? next() : reveal()),
-    z: playAudio,
-  })
+  watch(regenerateOn, next, { deep: true })
+  usePracticeShortcuts({ space: advance, z: listen })
   onUnmounted(stopSpeech)
 
-  return reactive({ display, reading, isRevealed, next, reveal, playAudio })
+  return reactive({ display, reading, isRevealed, advance, listen })
 }
 
 export type Practice = ReturnType<typeof usePractice>

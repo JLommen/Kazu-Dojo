@@ -10,10 +10,20 @@ import {
 import { MAX_DIGITS, type NumberFormat } from '@/japanese/numbers'
 import type { DigitRange } from '@/japanese/random'
 
+export interface GeneralSettings {
+  shortcuts: boolean
+  panelOpen: boolean
+}
+
 interface ReadingSettings {
   showFurigana: boolean
   showRomaji: boolean
-  panelOpen: boolean
+}
+
+interface Settings {
+  general: GeneralSettings
+  number: NumberSettings
+  date: DateSettings
 }
 
 export interface NumberSettings extends ReadingSettings {
@@ -57,22 +67,26 @@ function asDigitRange(value: unknown): DigitRange {
 const asReadingSettings = (saved: Saved): ReadingSettings => ({
   showFurigana: asBoolean(saved.showFurigana, true),
   showRomaji: asBoolean(saved.showRomaji, true),
-  panelOpen: asBoolean(saved.panelOpen, true),
 })
 
 /** Turns whatever was saved into valid settings, using defaults for anything missing or invalid. */
-export function parseSettings(json: string | null): { number: NumberSettings; date: DateSettings } {
+export function parseSettings(json: string | null): Settings {
   let saved: Saved = {}
   try {
     saved = asObject(JSON.parse(json ?? '{}'))
   } catch {
     // Unreadable settings are replaced by the defaults
   }
+  const general = asObject(saved.general)
   const number = asObject(saved.number)
   const date = asObject(saved.date)
   const components = fillComponentGaps(asListOf(date.components, DATE_COMPONENTS) ?? [])
 
   return {
+    general: {
+      shortcuts: asBoolean(general.shortcuts, true),
+      panelOpen: asBoolean(general.panelOpen, true),
+    },
     number: {
       digitRange: asDigitRange(number.digitRange),
       format: asOneOf(number.format, NUMBER_FORMATS, 'jpn'),
@@ -114,5 +128,5 @@ export const useSettingsStore = defineStore('settings', () => {
     { deep: true },
   )
 
-  return { number: settings.number, date: settings.date }
+  return { general: settings.general, number: settings.number, date: settings.date }
 })

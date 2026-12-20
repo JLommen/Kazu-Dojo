@@ -1,13 +1,15 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+
 defineProps<{ title: string; hint?: string }>()
+
+const hintId = useId()
 </script>
 
 <template>
-  <fieldset>
-    <legend class="mb-3 text-sm font-medium text-content-secondary">
-      {{ title }}<slot name="title-extra" />
-    </legend>
+  <fieldset :aria-describedby="hint ? hintId : undefined">
+    <legend class="mb-2 font-semibold">{{ title }}</legend>
+    <p v-if="hint" :id="hintId" class="mb-3 text-sm text-ink-muted">{{ hint }}</p>
     <slot />
-    <p v-if="hint" class="mt-2 text-sm text-content-muted">{{ hint }}</p>
   </fieldset>
 </template>

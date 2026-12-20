@@ -1,82 +1,87 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import NumberGenerator from '@/components/features/numbers/NumberGenerator.vue'
-import DateGenerator from '@/components/features/dates/DateGenerator.vue'
-import AboutBox from '@/components/AboutBox.vue'
+import { computed, onUnmounted, ref, watchEffect } from 'vue'
+import HelpDialog from '@/components/HelpDialog.vue'
+import DatePractice from '@/components/features/dates/DatePractice.vue'
+import NumberPractice from '@/components/features/numbers/NumberPractice.vue'
 
-const tabs = [
+const pages = [
   {
-    id: 'numbers',
+    hash: '#numbers',
     label: 'Numbers',
     shortLabel: 'Numbers',
-    icon: 'i-lucide-hash',
-    title: 'Practice Japanese Numbers',
-    intro: 'Generate random numbers, test your reading skills, and practice with counters.',
-    component: NumberGenerator,
+    component: NumberPractice,
   },
   {
-    id: 'dates',
-    label: 'Dates & Times',
+    hash: '#dates',
+    label: 'Dates & times',
     shortLabel: 'Dates',
-    icon: 'i-lucide-calendar',
-    title: 'Practice Japanese Dates & Times',
-    intro: 'Generate random dates and times to improve your Japanese reading abilities.',
-    component: DateGenerator,
+    component: DatePractice,
   },
 ]
 
-const activeId = ref('numbers')
-const activeTab = computed(() => tabs.find((tab) => tab.id === activeId.value)!)
+// The page is in the URL, so the back button, bookmarks and links work
+const hash = ref(location.hash)
+const onHashChange = () => (hash.value = location.hash)
+window.addEventListener('hashchange', onHashChange)
+onUnmounted(() => window.removeEventListener('hashchange', onHashChange))
+
+const page = computed(() => pages.find((p) => p.hash === hash.value) ?? pages[0]!)
+
+watchEffect(() => {
+  document.title = `${page.value.label} | Kazu Dojo`
+})
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col">
-    <header class="bg-surface border-b border-line shadow-sm">
-      <div
-        class="page flex flex-col sm:flex-row justify-between items-center py-4 sm:h-16 gap-4 sm:gap-0"
-      >
-        <div class="flex items-center">
-          <h1 class="text-2xl font-bold">Kazu Dojo</h1>
-          <span class="ml-2 text-sm text-content-muted">Practice Japanese</span>
-        </div>
+  <div class="min-h-dvh max-w-6xl mx-auto px-4 sm:px-6 flex flex-col">
+    <header class="py-3 sm:py-4 flex flex-wrap items-center gap-x-2 gap-y-2">
+      <p class="flex items-center gap-2 sm:gap-2.5 sm:text-lg font-bold">
+        <span
+          lang="ja"
+          aria-hidden="true"
+          class="w-8 h-8 flex items-center justify-center rounded-lg bg-seal text-white text-xl"
+          >数</span
+        >
+        Kazu Dojo
+      </p>
 
-        <nav class="flex gap-2 sm:gap-8">
-          <button
-            v-for="tab in tabs"
-            :key="tab.id"
-            type="button"
-            :aria-current="tab.id === activeId ? 'page' : undefined"
-            class="flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all duration-200"
+      <div class="ml-auto flex items-center gap-1 sm:gap-3">
+        <nav aria-label="What to practice" class="flex gap-1">
+          <a
+            v-for="p in pages"
+            :key="p.hash"
+            :href="p.hash"
+            :aria-current="p === page ? 'page' : undefined"
+            class="min-h-11 px-2 sm:px-4 flex items-center rounded-xl font-medium transition-colors duration-150"
             :class="
-              tab.id === activeId
-                ? 'bg-accent text-white shadow-sm'
-                : 'text-content-secondary hover:shadow-sm'
+              p === page
+                ? 'bg-accent text-on-accent'
+                : 'text-ink-muted hover:bg-accent-tint hover:text-ink'
             "
-            @click="activeId = tab.id"
           >
-            <i :class="tab.icon" class="w-4 h-4"></i>
-            <span class="hidden sm:inline">{{ tab.label }}</span>
-            <span class="sm:hidden">{{ tab.shortLabel }}</span>
-          </button>
+            <span class="hidden sm:inline">{{ p.label }}</span>
+            <span class="sm:hidden">{{ p.shortLabel }}</span>
+          </a>
         </nav>
+        <HelpDialog />
       </div>
     </header>
 
-    <main class="page w-full flex-1 py-8">
-      <div class="text-center mb-12">
-        <h2 class="text-4xl font-bold mb-4">{{ activeTab.title }}</h2>
-        <p class="text-lg text-content-secondary max-w-2xl mx-auto">{{ activeTab.intro }}</p>
-      </div>
-
-      <component :is="activeTab.component" />
+    <main
+      class="flex-1 grid grid-cols-[minmax(0,1fr)] gap-4 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-start content-start"
+    >
+      <component :is="page.component" />
     </main>
 
-    <footer class="bg-surface border-t border-line">
-      <p class="page py-6 text-center text-sm text-content-muted">
-        &copy; 2025 Jasper Lommen | Built with Vue 3 + UnoCSS
-      </p>
+    <footer
+      class="py-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-sm text-ink-muted"
+    >
+      <p>&copy; 2025 Jasper Lommen</p>
+      <a
+        href="https://github.com/JLommen/Kazu-Dojo"
+        class="py-1 underline underline-offset-3 hover:text-ink"
+        >Source code on GitHub</a
+      >
     </footer>
-
-    <AboutBox />
   </div>
 </template>

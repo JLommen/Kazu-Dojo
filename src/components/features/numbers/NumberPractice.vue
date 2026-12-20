@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import PracticeCard from '@/components/practice/PracticeCard.vue'
+import PracticeStage from '@/components/practice/PracticeStage.vue'
 import { usePractice } from '@/composables/usePractice'
 import { getCounter, readCounter, type CounterId } from '@/japanese/counters'
 import { formatNumber, readNumber } from '@/japanese/numbers'
@@ -26,19 +26,16 @@ const practice = usePractice<NumberItem>({
   read({ digits, counter }) {
     return counter ? readCounter(digits, counter) : readNumber(digits)
   },
+  regenerateOn: () => [settings.digitRange, settings.counters],
 })
 </script>
 
 <template>
-  <div class="space-y-8">
-    <PracticeCard
-      title="Number Display"
-      generate-label="Generate Number"
-      generate-icon="i-lucide-refresh-cw"
-      :practice="practice"
-      :show-furigana="settings.showFurigana"
-      :show-romaji="settings.showRomaji"
-    />
-    <NumberSettings />
-  </div>
+  <PracticeStage
+    title="How do you read this number?"
+    :practice="practice"
+    :show-furigana="settings.showFurigana"
+    :show-romaji="settings.showRomaji"
+  />
+  <NumberSettings />
 </template>

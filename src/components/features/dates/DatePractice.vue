@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import PracticeCard from '@/components/practice/PracticeCard.vue'
+import { computed } from 'vue'
+import PracticeStage from '@/components/practice/PracticeStage.vue'
 import { usePractice } from '@/composables/usePractice'
 import { formatDate, readDate } from '@/japanese/dates'
 import { randomDateParts } from '@/japanese/random'
@@ -12,19 +13,21 @@ const practice = usePractice({
   generate: () => randomDateParts(settings.components),
   format: (parts) => formatDate(parts, settings.timeFormat),
   read: (parts) => readDate(parts, settings.timeFormat),
+  regenerateOn: () => settings.components,
+})
+
+const title = computed(() => {
+  const hasDate = ['year', 'month', 'day'].includes(settings.components[0]!)
+  return `How do you read this ${hasDate ? 'date' : 'time'}?`
 })
 </script>
 
 <template>
-  <div class="space-y-8">
-    <PracticeCard
-      title="Date/Time Display"
-      generate-label="Generate Date/Time"
-      generate-icon="i-lucide-calendar"
-      :practice="practice"
-      :show-furigana="settings.showFurigana"
-      :show-romaji="settings.showRomaji"
-    />
-    <DateSettings />
-  </div>
+  <PracticeStage
+    :title="title"
+    :practice="practice"
+    :show-furigana="settings.showFurigana"
+    :show-romaji="settings.showRomaji"
+  />
+  <DateSettings />
 </template>

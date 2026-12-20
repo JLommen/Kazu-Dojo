@@ -1,83 +1,79 @@
 @import '@unocss/reset/tailwind.css';
 
+/*
+ * Nord (https://www.nordtheme.com): Snow Storm in light mode, Polar Night in dark mode.
+ * Colours marked "deepened" or "lightened" are Nord hues adjusted to reach WCAG AA contrast:
+ * 4.5:1 for text and 3:1 for the outlines of controls.
+ */
 :root {
   color-scheme: light dark;
 
-  --text-primary: #1a1a1a;
-  --text-secondary: #4a4a4a;
-  --text-muted: #6b7280;
-
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8fafc;
-  --bg-tertiary: #f1f5f9;
-  --bg-overlay: rgba(255, 255, 255, 0.95);
-
-  --border-light: #e2e8f0;
-  --border-medium: #cbd5e1;
-
-  --accent: #3b82f6;
-  --accent-strong: #2563eb;
-  --accent-alt: #6366f1;
-  --accent-faint: rgba(59, 130, 246, 0.05);
-  --accent-soft: rgba(59, 130, 246, 0.1);
-  --accent-line: rgba(59, 130, 246, 0.2);
+  --page: #eceff4; /* nord6 */
+  --card: #ffffff;
+  --sunken: #eceff4; /* nord6 */
+  --ink: #2e3440; /* nord0 */
+  --ink-muted: #4c566a; /* nord3 */
+  --line: #d8dee9; /* nord4 */
+  --control: #7b88a1; /* nord3, lightened */
+  --accent: #48678f; /* nord10, deepened */
+  --accent-hover: #3b5678; /* nord10, deepened */
+  --accent-tint: #e8eef5; /* nord10, tint */
+  --on-accent: #ffffff;
+  --seal: #a54e57; /* nord11, deepened */
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text-primary: #f8fafc;
-    --text-secondary: #e2e8f0;
-    --text-muted: #cbd5e1;
-
-    --bg-primary: #1e293b;
-    --bg-secondary: #0f172a;
-    --bg-tertiary: #334155;
-    --bg-overlay: rgba(30, 41, 59, 0.95);
-
-    --border-light: #475569;
-    --border-medium: #64748b;
-
-    --accent-soft: rgba(59, 130, 246, 0.15);
-    --accent-line: rgba(59, 130, 246, 0.3);
+    --page: #2e3440; /* nord0 */
+    --card: #3b4252; /* nord1 */
+    --sunken: #2e3440; /* nord0 */
+    --ink: #eceff4; /* nord6 */
+    --ink-muted: #d8dee9; /* nord4 */
+    --line: #4c566a; /* nord3 */
+    --control: #8a96ad; /* nord3, lightened */
+    --accent: #88c0d0; /* nord8 */
+    --accent-hover: #8fbcbb; /* nord7 */
+    --accent-tint: #434c5e; /* nord2 */
+    --on-accent: #2e3440; /* nord0 */
   }
 }
 
 html {
   font-family:
-    Inter,
+    system-ui,
     -apple-system,
-    BlinkMacSystemFont,
     'Segoe UI',
     Roboto,
     sans-serif;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary)) fixed;
-  color: var(--text-primary);
+  background: var(--page);
+  color: var(--ink);
+}
+
+:lang(ja) {
+  font-family:
+    'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', 'Noto Sans CJK JP', system-ui, sans-serif;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
+input[type='checkbox'],
+input[type='radio'] {
+  accent-color: var(--accent);
 }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-tertiary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--border-medium);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

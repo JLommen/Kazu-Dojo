@@ -1,52 +1,53 @@
 <script setup lang="ts">
+import { useId } from 'vue'
+import { useSettingsStore } from '@/stores/settings'
+import ChoiceTile from './ChoiceTile.vue'
 import SettingsGroup from './SettingsGroup.vue'
 
-const open = defineModel<boolean>('open', { required: true })
 const showFurigana = defineModel<boolean>('showFurigana', { required: true })
 const showRomaji = defineModel<boolean>('showRomaji', { required: true })
+
+const { general } = useSettingsStore()
+const contentId = useId()
 </script>
 
 <template>
   <section class="card">
-    <div class="flex items-center justify-between mb-6">
-      <h3 class="text-xl font-semibold">Settings</h3>
-      <button type="button" class="btn-ghost" :aria-expanded="open" @click="open = !open">
-        <i v-if="open" class="i-lucide-chevron-up w-5 h-5"></i>
-        <i v-else class="i-lucide-settings w-5 h-5"></i>
-        {{ open ? 'Hide' : 'Show' }} Settings
+    <h2>
+      <button
+        type="button"
+        class="w-full min-h-14 px-4 sm:px-5 flex items-center justify-between rounded-2xl text-lg font-semibold"
+        :aria-expanded="general.panelOpen"
+        :aria-controls="contentId"
+        @click="general.panelOpen = !general.panelOpen"
+      >
+        Settings
+        <i
+          aria-hidden="true"
+          class="i-lucide-chevron-down w-5 h-5 text-ink-muted transition-transform duration-150"
+          :class="{ 'rotate-180': general.panelOpen }"
+        ></i>
       </button>
+    </h2>
+
+    <div v-show="general.panelOpen" :id="contentId" class="px-4 sm:px-5 pb-5 pt-1 space-y-6">
+      <slot />
+
+      <SettingsGroup title="Show the reading in">
+        <div class="tiles">
+          <ChoiceTile v-model="showFurigana" type="checkbox" label="Hiragana" />
+          <ChoiceTile v-model="showRomaji" type="checkbox" label="Romaji" />
+        </div>
+      </SettingsGroup>
     </div>
-
-    <Transition name="slide">
-      <div v-if="open" class="space-y-6">
-        <slot />
-
-        <SettingsGroup title="Reading Options">
-          <div class="flex gap-6">
-            <label class="flex items-center gap-2">
-              <input v-model="showFurigana" type="checkbox" class="w-4 h-4 accent-accent" />
-              Furigana
-            </label>
-            <label class="flex items-center gap-2">
-              <input v-model="showRomaji" type="checkbox" class="w-4 h-4 accent-accent" />
-              Romaji
-            </label>
-          </div>
-        </SettingsGroup>
-      </div>
-    </Transition>
   </section>
 </template>
 
 <style scoped>
-.slide-enter-active,
-.slide-leave-active {
-  transition: all 0.3s ease;
-}
-
-.slide-enter-from,
-.slide-leave-to {
-  opacity: 0;
-  transform: translateY(-10px);
+:deep(.tiles),
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
+  gap: 0.5rem;
 }
 </style>

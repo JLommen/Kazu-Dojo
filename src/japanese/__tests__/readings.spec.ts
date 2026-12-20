@@ -42,7 +42,7 @@ describe('numbers', () => {
       'sen nihyaku sanjuu yon chou gosen roppyaku nanajuu hachi oku kyuusen juu ni man sanzen yonhyaku gojuu roku',
     ],
   ])('%s', (digits, kana, romaji) => {
-    expect(readNumber(digits)).toEqual({ kana: kana.replace(/ /g, ''), romaji })
+    expect(readNumber(digits)).toMatchObject({ kana: kana.replace(/ /g, ''), romaji })
   })
 
   test('the largest 16-digit number keeps every digit', () => {

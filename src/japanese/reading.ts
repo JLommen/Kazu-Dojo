@@ -1,4 +1,6 @@
 export interface Reading {
+  /** The kana split into words, for wrapping long readings between words. */
+  words: string[]
   kana: string
   romaji: string
 }
@@ -56,5 +58,5 @@ export function kanaToRomaji(kana: string): string {
 export function toReading(words: string[]): Reading {
   // A word ending in っ is pronounced together with the next one (いっ + ちょう = itchou)
   const romaji = words.join(' ').replace(/っ /g, 'っ').split(' ').map(kanaToRomaji).join(' ')
-  return { kana: words.join(''), romaji }
+  return { words, kana: words.join(''), romaji }
 }

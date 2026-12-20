@@ -6,16 +6,18 @@ A web app for practicing how to read Japanese numbers, counters, dates and times
 
 - Shows a random number, date or time. Read it out loud, then check the reading in hiragana and romaji.
 - Numbers of 1 to 16 digits, written the Japanese way (123万4567), in fours, the Western way or plain
-- Eight counters: 本, 枚, つ, 個, 匹, 歳, 冊 and 円
+- Fifteen counters: つ, 人, 円, 個, 本, 枚, 杯, 冊, 台, 匹, 回, 階, 歳, 時間 and か月
 - Dates and times from years down to seconds, on a 24-hour or 12-hour (午前/午後) clock
+- Brings back what you missed until you get it right twice
 - Plays the pronunciation, also before you reveal the reading, to train your ear
-- Remembers your settings in the browser
+- Remembers your settings and what you missed, in your browser only
 
 ### Keyboard shortcuts
 
 | Key   | Action                             |
 | ----- | ---------------------------------- |
-| Space | Show the reading, then move on     |
+| Space | Show the reading, then "Got it"    |
+| M     | "Missed it"                        |
 | L     | Listen (Z, the old key, works too) |
 | ?     | Open help                          |
 
@@ -65,7 +67,7 @@ The app then runs at http://localhost:8080. The container is set up for Google C
 - `src/composables/`: the practice loop shared by both pages, and the keyboard shortcuts
 - `src/components/practice/`: the parts both pages are built from
 - `src/components/features/`: the numbers page and the dates page
-- `src/stores/settings.ts`: settings, checked when they are loaded
+- `src/stores/`: settings and missed patterns, checked when they are loaded
 - `src/services/tts.ts`: plays audio from the server, or with the browser's voice
 - `src/assets/main.css`: the [Nord](https://www.nordtheme.com) colors, for light and dark mode
 - `server/`: serves the app and turns readings into speech
@@ -79,9 +81,18 @@ Some numbers have more than one accepted reading. The app shows one of them, for
 
 - 4 is よん, 7 is なな and 9 is きゅう, except where a date or time needs another reading: 4月 しがつ, 7時 しちじ, 9時 くじ
 - 17日 is じゅうしちにち and 19日 is じゅうくにち
+- 7人 is ななにん, 7時間 is しちじかん and 8か月 is はっかげつ
 - 10 before a sound change is じゅっ: 10本 じゅっぽん
 - 1000万 is いっせんまん, but 1100万 is せんひゃくまん
 - On the 12-hour clock, midnight is 午前0時 and noon is 午後0時
+
+### Repeating what was missed
+
+Each item has patterns: the rules needed to read it. 13本 has the pattern `hon:3` (本 after a 3), and so do 3本 and 23本. They are listed in `src/japanese/patterns.ts`.
+
+- "Missed it" marks all patterns of the item. Each needs two correct answers before it is cleared.
+- About half of the items repeat a missed pattern, and the rest are random. A pattern is never picked again right after it was shown. See `src/composables/pickItem.ts`.
+- The app can't tell which part of a long date was missed, so it marks every part. Parts you know are cleared quickly.
 
 ### Adding a counter
 

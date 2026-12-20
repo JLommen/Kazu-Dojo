@@ -1,5 +1,5 @@
+import './assets/main.css' // includes the reset, so it must come before the utilities
 import 'uno.css'
-import './assets/main.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'

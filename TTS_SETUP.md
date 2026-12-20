@@ -1,59 +1,65 @@
-# Google Text-to-Speech API Setup
+# Google Text-to-Speech setup
 
-This Vue app now uses Google's Text-to-Speech API directly instead of the browser's built-in speech synthesis for better Japanese pronunciation.
+This is optional. Without it, the app uses the browser's own Japanese voice. The API key stays on the server and never reaches the browser.
 
-## Setup Instructions
+## 1. Get an API key
 
-### 1. Get a Google Cloud API Key
+1. Open the [Google Cloud Console](https://console.cloud.google.com/) and create or select a project.
+2. Under "APIs & Services" > "Library", enable the **Cloud Text-to-Speech API**.
+3. Under "APIs & Services" > "Credentials", create an API key and restrict it to that API.
 
-1. Go to the [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select an existing one
-3. Enable the **Cloud Text-to-Speech API**:
-   - Go to "APIs & Services" > "Library"
-   - Search for "Cloud Text-to-Speech API"
-   - Click on it and press "Enable"
-4. Create credentials:
-   - Go to "APIs & Services" > "Credentials"
-   - Click "Create Credentials" > "API Key"
-   - Copy the generated API key
+## 2. Use it
 
-### 2. Configure the API Key
-
-1. Create a `.env` file in the `front/kazu-dojo-vue/` directory
-2. Add your API key to the file:
+For development, create `server/.env`. Git ignores this file, so the key isn't committed.
 
 ```env
-VITE_GOOGLE_API_KEY=your_actual_api_key_here
+GOOGLE_API_KEY=your_api_key_here
 ```
 
-3. Replace `your_actual_api_key_here` with the API key you copied from Google Cloud Console
+Then run the server next to the app:
 
-### 3. Security Notes
+```bash
+(cd server && npm ci)
+npm run dev:server   # in one terminal
+npm run dev          # in another
+```
 
-- The API key will be visible in the frontend code, so it's recommended to:
-  - Restrict the API key to only the Cloud Text-to-Speech API
-  - Set up HTTP referrer restrictions to only allow requests from your domain
-  - Monitor usage in the Google Cloud Console
+The app passes requests for `/api` on to the server at port 8080.
 
-### 4. Features
+In production, set these environment variables on the container:
 
-The TTS service includes:
-- **Rate limiting**: 3-second cooldown between requests (same as the Go backend)
-- **Audio caching**: Generated audio is cached to prevent duplicate API calls
-- **Audio interruption**: Automatically stops any currently playing audio before starting new audio
-- **Component-aware**: Date/time readings and audio only include selected components (year, month, day, hour, minute, second)
-- **Fallback**: If the Google TTS fails, it falls back to browser speech synthesis
-- **Japanese voice**: Uses `ja-JP-Wavenet-D` for high-quality Japanese pronunciation
-- **Audio format**: MP3 with 0.8x speaking rate for clear pronunciation
+- `GOOGLE_API_KEY`: the API key
+- `PORT`: the port to listen on, 8080 by default. Cloud Run sets it for you.
 
-### 5. Troubleshooting
+## Limits
 
-If you see a warning in the console about the API key not being found:
-1. Make sure the `.env` file is in the correct location
-2. Restart your development server after adding the `.env` file
-3. Check that the environment variable name is exactly `VITE_GOOGLE_API_KEY`
+- Each visitor can request new audio once every 3 seconds. Faster requests use the browser's voice.
+- The server keeps up to 500 clips in memory. Replaying those costs nothing and isn't limited.
+- The server only accepts hiragana, up to 100 characters, so it can't be used to read out other texts.
+- **There is no limit across all visitors together.** Set a quota for the API in the Google Cloud Console to cap your costs.
+- Limits and clips are kept per running copy of the server, and are gone after a restart.
+- Visitors are told apart by the address that one proxy in front of the server passes on, as on Cloud Run. Without a proxy, visitors can fake that address and get around the limit.
 
-If TTS requests fail:
-1. Verify the API key is correct
-2. Check that the Cloud Text-to-Speech API is enabled
-3. Review the API usage and quotas in Google Cloud Console 
+## API
+
+`POST /api/tts` with `{"text": "いち"}` returns an MP3 file, or one of these errors:
+
+| Status | Meaning                                    |
+| ------ | ------------------------------------------ |
+| 400    | The text isn't 1 to 100 hiragana           |
+| 429    | Too soon after this visitor's last request |
+| 502    | Google returned an error or didn't answer  |
+| 503    | The server has no API key                  |
+
+`GET /api/health` returns `{"status": "healthy", "ttsConfigured": true}`. `ttsConfigured` is `false` without an API key.
+
+The voice (`ja-JP-Wavenet-D`) and speed (0.8) are set in `server/app.js`.
+
+## Troubleshooting
+
+The app falls back to the browser's voice without showing an error. If you hear that voice instead of Google's:
+
+1. Check that http://localhost:8080/api/health shows `"ttsConfigured": true`. If not, check `server/.env` and restart the server.
+2. Look for `TTS failed` in the server's output. It includes Google's error, such as an API that isn't enabled or a key with the wrong restrictions.
+
+If you hear nothing at all, your browser or system may not have a Japanese voice installed.

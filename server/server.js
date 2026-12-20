@@ -1,6 +1,8 @@
-const express = require('express')
-const path = require('path')
-require('dotenv').config()
+import 'dotenv/config'
+import path from 'node:path'
+import express from 'express'
+
+const distDir = path.join(import.meta.dirname, 'dist')
 
 const app = express()
 const PORT = process.env.PORT || 8080
@@ -117,11 +119,11 @@ app.get('/api/health', (req, res) => {
 })
 
 // Serve static files from Vue build
-app.use(express.static(path.join(__dirname, 'dist')))
+app.use(express.static(distDir))
 
 // Catch-all handler: send back Vues index.html file for client-side routing
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'dist', 'index.html'))
+  res.sendFile(path.join(distDir, 'index.html'))
 })
 
 // Start server

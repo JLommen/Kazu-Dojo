@@ -2,6 +2,7 @@
   "name": "kazu-dojo-server",
   "version": "1.0.0",
   "description": "Backend API for Kazu Dojo TTS functionality",
+  "type": "module",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -15,6 +16,6 @@
     "nodemon": "^3.0.1"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.11.0"
   }
 }

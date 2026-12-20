@@ -1,51 +1,24 @@
-# Stage 1: Build the application
-FROM node:20-alpine AS build
-
-# Set working directory
+# Stage 1: build the app
+FROM node:22-alpine AS build
 WORKDIR /app
-
-# Copy package files
 COPY package*.json ./
-
-# Install dependencies
-RUN npm install
-
-# Copy the entire project
+RUN npm ci
 COPY . .
-
-# Build the application
 RUN npm run build
 
-# Verify index.html exists
-RUN ls -l dist/index.html
-
-# Stage 2: Serve the application using integrated Express server
-FROM node:20-alpine
-
-# Set working directory
+# Stage 2: serve it together with the speech API
+FROM node:22-alpine
 WORKDIR /app
-
-# Copy server package files for production dependencies
 COPY server/package*.json ./
-
-# Install server dependencies
-RUN npm install --omit=dev
-
-# Copy built dist directory and server code
+RUN npm ci --omit=dev
+COPY server/app.js server/server.js ./
 COPY --from=build /app/dist ./dist
-COPY server/server.js ./
 
-# Create non-root user for security
-RUN addgroup -g 1001 -S nodejs
-RUN adduser -S nodejs -u 1001
-USER nodejs
+USER node
 
-# Expose port 8080 (Cloud Run requirement)
+# Cloud Run expects port 8080
 EXPOSE 8080
-
-# Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD node -e "require('http').get('http://localhost:8080/api/health', (res) => { process.exit(res.statusCode === 200 ? 0 : 1) })"
+  CMD node -e "fetch('http://localhost:8080/api/health').then((res) => process.exit(res.ok ? 0 : 1), () => process.exit(1))"
 
-# Start the integrated server
-CMD ["node", "server.js"] 
+CMD ["node", "server.js"]

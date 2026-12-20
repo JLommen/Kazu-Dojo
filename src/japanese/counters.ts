@@ -1,7 +1,22 @@
 import { changeEnding, numberWords } from './numbers'
 import { toReading, type Reading } from './reading'
 
-export type CounterId = 'hon' | 'mai' | 'tsu' | 'ko' | 'hiki' | 'sai' | 'satsu' | 'yen'
+export type CounterId =
+  | 'tsu'
+  | 'nin'
+  | 'yen'
+  | 'ko'
+  | 'hon'
+  | 'mai'
+  | 'hai'
+  | 'satsu'
+  | 'dai'
+  | 'hiki'
+  | 'kai'
+  | 'floor'
+  | 'sai'
+  | 'jikan'
+  | 'kagetsu'
 
 interface CounterRule {
   /** Endings of the number this rule applies to, mapped to their changed form. */
@@ -30,19 +45,6 @@ const VOICING = { さん: 'さん', せん: 'せん', ぜん: 'ぜん', まん: 
 
 export const COUNTERS: readonly Counter[] = [
   {
-    id: 'hon',
-    kanji: '本',
-    kana: 'ほん',
-    romaji: 'hon',
-    english: 'long objects',
-    max: 9999,
-    rules: [
-      { endings: BEFORE_K_OR_H, kana: 'ぽん' },
-      { endings: VOICING, kana: 'ぼん' },
-    ],
-  },
-  { id: 'mai', kanji: '枚', kana: 'まい', romaji: 'mai', english: 'flat objects', max: 9999 },
-  {
     id: 'tsu',
     kanji: 'つ',
     kana: 'つ',
@@ -62,6 +64,25 @@ export const COUNTERS: readonly Counter[] = [
     },
   },
   {
+    id: 'nin',
+    kanji: '人',
+    kana: 'にん',
+    romaji: 'nin',
+    english: 'people',
+    max: 9999,
+    rules: [{ endings: { よん: 'よ' }, kana: 'にん' }],
+    special: { 1: 'ひとり', 2: 'ふたり' },
+  },
+  {
+    id: 'yen',
+    kanji: '円',
+    kana: 'えん',
+    romaji: 'en',
+    english: 'currency',
+    max: Infinity,
+    rules: [{ endings: { よん: 'よ' }, kana: 'えん' }],
+  },
+  {
     id: 'ko',
     kanji: '個',
     kana: 'こ',
@@ -69,6 +90,48 @@ export const COUNTERS: readonly Counter[] = [
     english: 'small objects',
     max: 9999,
     rules: [{ endings: BEFORE_K_OR_H, kana: 'こ' }],
+  },
+  {
+    id: 'hon',
+    kanji: '本',
+    kana: 'ほん',
+    romaji: 'hon',
+    english: 'long objects',
+    max: 9999,
+    rules: [
+      { endings: BEFORE_K_OR_H, kana: 'ぽん' },
+      { endings: VOICING, kana: 'ぼん' },
+    ],
+  },
+  { id: 'mai', kanji: '枚', kana: 'まい', romaji: 'mai', english: 'flat objects', max: 9999 },
+  {
+    id: 'hai',
+    kanji: '杯',
+    kana: 'はい',
+    romaji: 'hai',
+    english: 'cups and bowls',
+    max: 999,
+    rules: [
+      { endings: BEFORE_K_OR_H, kana: 'ぱい' },
+      { endings: VOICING, kana: 'ばい' },
+    ],
+  },
+  {
+    id: 'satsu',
+    kanji: '冊',
+    kana: 'さつ',
+    romaji: 'satsu',
+    english: 'books',
+    max: 9999,
+    rules: [{ endings: ICHI_HACHI_JUU, kana: 'さつ' }],
+  },
+  {
+    id: 'dai',
+    kanji: '台',
+    kana: 'だい',
+    romaji: 'dai',
+    english: 'cars, machines',
+    max: 9999,
   },
   {
     id: 'hiki',
@@ -83,6 +146,27 @@ export const COUNTERS: readonly Counter[] = [
     ],
   },
   {
+    id: 'kai',
+    kanji: '回',
+    kana: 'かい',
+    romaji: 'kai',
+    english: 'times',
+    max: 9999,
+    rules: [{ endings: BEFORE_K_OR_H, kana: 'かい' }],
+  },
+  {
+    id: 'floor',
+    kanji: '階',
+    kana: 'かい',
+    romaji: 'kai',
+    english: 'floors',
+    max: 99,
+    rules: [
+      { endings: BEFORE_K_OR_H, kana: 'かい' },
+      { endings: { さん: 'さん' }, kana: 'がい' },
+    ],
+  },
+  {
     id: 'sai',
     kanji: '歳',
     kana: 'さい',
@@ -93,22 +177,22 @@ export const COUNTERS: readonly Counter[] = [
     special: { 20: 'はたち' },
   },
   {
-    id: 'satsu',
-    kanji: '冊',
-    kana: 'さつ',
-    romaji: 'satsu',
-    english: 'books',
-    max: 9999,
-    rules: [{ endings: ICHI_HACHI_JUU, kana: 'さつ' }],
+    id: 'jikan',
+    kanji: '時間',
+    kana: 'じかん',
+    romaji: 'jikan',
+    english: 'hours',
+    max: 999,
+    rules: [{ endings: { よん: 'よ', なな: 'しち', きゅう: 'く' }, kana: 'じかん' }],
   },
   {
-    id: 'yen',
-    kanji: '円',
-    kana: 'えん',
-    romaji: 'en',
-    english: 'currency',
-    max: Infinity,
-    rules: [{ endings: { よん: 'よ' }, kana: 'えん' }],
+    id: 'kagetsu',
+    kanji: 'か月',
+    kana: 'かげつ',
+    romaji: 'kagetsu',
+    english: 'months',
+    max: 99,
+    rules: [{ endings: BEFORE_K_OR_H, kana: 'かげつ' }],
   },
 ]
 

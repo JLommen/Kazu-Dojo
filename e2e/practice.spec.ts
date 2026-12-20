@@ -96,11 +96,54 @@ test.describe('keyboard', () => {
     await expect(showReading(page)).toBeFocused()
   })
 
+  test('space works after switching pages by keyboard, shift+space does nothing', async ({
+    page,
+  }) => {
+    await open(page, '#numbers')
+    await page.keyboard.press('Tab')
+    await page.getByRole('link', { name: 'Dates & times' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveTitle(/Dates & times/)
+    await page.keyboard.press('Shift+Space')
+    await expect(reading(page)).toBeHidden()
+    await page.keyboard.press('Space')
+    await expect(reading(page)).toBeVisible()
+  })
+
+  test('L and Z listen, except while choosing from a list by keyboard', async ({ page }) => {
+    let requests = 0
+    await page.route('/api/tts', (route) => {
+      requests++
+      return route.fulfill({ status: 500 })
+    })
+    await open(page, '#numbers')
+    await page.keyboard.press('l')
+    await expect.poll(() => requests).toBe(1)
+    await page.keyboard.press('z')
+    await expect.poll(() => requests).toBe(2)
+
+    await page.keyboard.press('Tab')
+    await page.getByLabel('From').focus()
+    await page.keyboard.press('l')
+    await page.getByRole('link', { name: 'Numbers' }).focus()
+    await page.keyboard.press('l')
+    await expect.poll(() => requests).toBe(3)
+  })
+
+  test('? opens help', async ({ page }) => {
+    await open(page, '#numbers')
+    await page.keyboard.press('?')
+    await expect(page.getByRole('dialog', { name: 'How it works' })).toBeVisible()
+  })
+
   test('shortcuts pause while help is open and can be turned off', async ({ page }) => {
     await open(page, '#numbers')
     const help = page.getByRole('button', { name: 'Help' })
     await help.click()
     const dialog = page.getByRole('dialog', { name: 'How it works' })
+    await dialog.getByRole('heading', { name: 'How it works' }).click()
+    await page.keyboard.press('Space')
+    await expect(reading(page)).toBeHidden()
     await dialog.getByText('Use keyboard shortcuts').click()
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()

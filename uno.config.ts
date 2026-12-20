@@ -1,63 +1,43 @@
-import { defineConfig, presetUno, presetAttributify, presetIcons } from 'unocss'
+import { defineConfig, presetIcons, presetWind3 } from 'unocss'
 
+// Colours come from the CSS variables in src/assets/main.css, which also handle dark mode
 export default defineConfig({
-  presets: [
-    presetUno(),
-    presetAttributify(),
-    presetIcons({
-      scale: 1.2,
-      warn: true,
-    }),
-  ],
+  presets: [presetWind3(), presetIcons({ scale: 1.2, warn: true })],
   theme: {
     colors: {
-      primary: {
-        50: '#eff6ff',
-        100: '#dbeafe',
-        200: '#bfdbfe',
-        300: '#93c5fd',
-        400: '#60a5fa',
-        500: '#3b82f6',
-        600: '#2563eb',
-        700: '#1d4ed8',
-        800: '#1e40af',
-        900: '#1e3a8a',
-        950: '#172554',
+      content: {
+        DEFAULT: 'var(--text-primary)',
+        secondary: 'var(--text-secondary)',
+        muted: 'var(--text-muted)',
       },
-      neutral: {
-        50: '#f8fafc',
-        100: '#f1f5f9',
-        200: '#e2e8f0',
-        300: '#cbd5e1',
-        400: '#94a3b8',
-        500: '#64748b',
-        600: '#475569',
-        700: '#334155',
-        800: '#1e293b',
-        900: '#0f172a',
-        950: '#020617',
+      surface: {
+        DEFAULT: 'var(--bg-primary)',
+        secondary: 'var(--bg-secondary)',
+        tertiary: 'var(--bg-tertiary)',
+        overlay: 'var(--bg-overlay)',
       },
-      success: '#10b981',
-      warning: '#f59e0b',
-      error: '#ef4444',
-    },
-    spacing: {
-      xs: '0.25rem',
-      sm: '0.5rem',
-      md: '1rem',
-      lg: '1.5rem',
-      xl: '2rem',
-      '2xl': '3rem',
-      '3xl': '4rem',
+      line: {
+        DEFAULT: 'var(--border-light)',
+        strong: 'var(--border-medium)',
+      },
+      accent: {
+        DEFAULT: 'var(--accent)',
+        strong: 'var(--accent-strong)',
+        alt: 'var(--accent-alt)',
+        faint: 'var(--accent-faint)',
+        soft: 'var(--accent-soft)',
+        line: 'var(--accent-line)',
+      },
     },
   },
   shortcuts: {
-    'btn': 'px-4 py-2 rounded-lg font-medium transition-colors duration-200',
-    'btn-primary': 'btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2',
-    'btn-secondary': 'btn bg-neutral-200 text-neutral-900 hover:bg-neutral-300 focus:ring-2 focus:ring-neutral-500 focus:ring-offset-2',
-    'btn-ghost': 'btn bg-transparent text-neutral-700 hover:bg-neutral-100 focus:ring-2 focus:ring-neutral-500 focus:ring-offset-2',
-    'card': 'bg-white rounded-xl shadow-sm border border-neutral-200 p-6',
-    'card-hover': 'card hover:shadow-md transition-shadow duration-200',
-    'input': 'w-full px-3 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-primary-500',
+    btn: 'inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-98',
+    'btn-primary':
+      'btn text-white bg-gradient-to-br from-accent to-accent-alt shadow-sm hover:from-accent-strong hover:shadow-md',
+    'btn-secondary':
+      'btn text-accent bg-accent-soft border border-accent-line shadow-sm hover:border-accent hover:shadow-md',
+    'btn-ghost': 'btn text-content-secondary hover:bg-surface-tertiary hover:text-content',
+    card: 'bg-surface border border-line rounded-xl md:rounded-2xl shadow-md p-4 md:p-6',
+    page: 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8',
   },
-}) 
+})

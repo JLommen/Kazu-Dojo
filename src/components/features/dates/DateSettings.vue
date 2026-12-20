@@ -15,7 +15,7 @@
 -->
 <template>
   <!-- Settings card with hover effects -->
-  <div class="card-hover">
+  <div class="card">
     <div class="flex items-center justify-between mb-6">
       <h3 class="text-xl font-semibold" style="color: var(--text-primary);">
         Settings
@@ -47,7 +47,7 @@
                   : 'hover:shadow-sm'
               ]"
               :style="selectedComponents.includes(component.id)
-                ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
+                ? 'border-color: var(--accent); background: rgba(59, 130, 246, 0.05);'
                 : 'border-color: var(--border-light); background: var(--bg-primary);'
               "
             >
@@ -64,7 +64,7 @@
                     'w-4 h-4 rounded border-2 flex items-center justify-center',
                   ]"
                   :style="selectedComponents.includes(component.id)
-                    ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
+                    ? 'border-color: var(--accent); background: var(--accent);'
                     : 'border-color: var(--border-medium); background: transparent;'
                   "
                 >
@@ -102,7 +102,7 @@
                   : 'hover:shadow-sm'
               ]"
               :style="timeFormat === format.value
-                ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
+                ? 'border-color: var(--accent); background: rgba(59, 130, 246, 0.05);'
                 : 'border-color: var(--border-light); background: var(--bg-primary);'
               "
             >
@@ -118,7 +118,7 @@
                     'w-4 h-4 rounded-full border-2 flex items-center justify-center',
                   ]"
                   :style="timeFormat === format.value
-                    ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
+                    ? 'border-color: var(--accent); background: var(--accent);'
                     : 'border-color: var(--border-medium); background: transparent;'
                   "
                 >
@@ -148,7 +148,7 @@
                 type="checkbox"
                 v-model="showFurigana"
                 class="w-4 h-4 rounded transition-colors duration-200"
-                style="color: var(--accent-primary); border-color: var(--border-medium);"
+                style="color: var(--accent); border-color: var(--border-medium);"
               />
               <span style="color: var(--text-primary);">Furigana</span>
             </label>
@@ -157,7 +157,7 @@
                 type="checkbox"
                 v-model="showRomaji"
                 class="w-4 h-4 rounded transition-colors duration-200"
-                style="color: var(--accent-primary); border-color: var(--border-medium);"
+                style="color: var(--accent); border-color: var(--border-medium);"
               />
               <span style="color: var(--text-primary);">Romaji</span>
             </label>

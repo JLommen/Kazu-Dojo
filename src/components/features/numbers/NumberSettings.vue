@@ -16,7 +16,7 @@
 -->
 <template>
   <!-- Settings card with hover effects -->
-  <div class="card-hover">
+  <div class="card">
     <div class="flex items-center justify-between mb-6">
       <h3 class="text-xl font-semibold" style="color: var(--text-primary)">Settings</h3>
       <button @click="isOpen = !isOpen" class="btn-ghost flex items-center space-x-2">
@@ -32,7 +32,7 @@
         <div>
           <label class="block text-sm font-medium mb-3" style="color: var(--text-secondary)">
             Number of Digits:
-            <span class="font-bold" style="color: var(--accent-primary)"
+            <span class="font-bold" style="color: var(--accent)"
               >{{ digitRange[0] }} - {{ digitRange[1] }}</span
             >
           </label>
@@ -87,7 +87,7 @@
               ]"
               :style="
                 numberFormat === format.value
-                  ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
+                  ? 'border-color: var(--accent); background: rgba(59, 130, 246, 0.05);'
                   : 'border-color: var(--border-light); background: var(--bg-primary);'
               "
             >
@@ -97,7 +97,7 @@
                   :class="['w-4 h-4 rounded-full border-2 flex items-center justify-center']"
                   :style="
                     numberFormat === format.value
-                      ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
+                      ? 'border-color: var(--accent); background: var(--accent);'
                       : 'border-color: var(--border-medium); background: transparent;'
                   "
                 >
@@ -133,7 +133,7 @@
               ]"
               :style="
                 selectedCounters.includes(counter.id)
-                  ? 'border-color: var(--accent-primary); background: rgba(59, 130, 246, 0.05);'
+                  ? 'border-color: var(--accent); background: rgba(59, 130, 246, 0.05);'
                   : 'border-color: var(--border-light); background: var(--bg-primary);'
               "
             >
@@ -148,7 +148,7 @@
                   :class="['w-4 h-4 rounded border-2 flex items-center justify-center']"
                   :style="
                     selectedCounters.includes(counter.id)
-                      ? 'border-color: var(--accent-primary); background: var(--accent-primary);'
+                      ? 'border-color: var(--accent); background: var(--accent);'
                       : 'border-color: var(--border-medium); background: transparent;'
                   "
                 >
@@ -183,7 +183,7 @@
                 type="checkbox"
                 v-model="showFurigana"
                 class="w-4 h-4 rounded transition-colors duration-200"
-                style="color: var(--accent-primary); border-color: var(--border-medium)"
+                style="color: var(--accent); border-color: var(--border-medium)"
               />
               <span style="color: var(--text-primary)">Furigana</span>
             </label>
@@ -192,7 +192,7 @@
                 type="checkbox"
                 v-model="showRomaji"
                 class="w-4 h-4 rounded transition-colors duration-200"
-                style="color: var(--accent-primary); border-color: var(--border-medium)"
+                style="color: var(--accent); border-color: var(--border-medium)"
               />
               <span style="color: var(--text-primary)">Romaji</span>
             </label>
@@ -389,7 +389,7 @@ const updateMaxDigits = (event: Event) => {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--accent-primary);
+  background: var(--accent);
   border: 2px solid white;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   cursor: pointer;
@@ -412,7 +412,7 @@ const updateMaxDigits = (event: Event) => {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: var(--accent-primary);
+  background: var(--accent);
   border: 2px solid white;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
   cursor: pointer;
@@ -454,7 +454,7 @@ const updateMaxDigits = (event: Event) => {
   position: absolute;
   top: 0;
   height: 100%;
-  background: var(--accent-primary);
+  background: var(--accent);
   border-radius: 4px;
   transition: all 0.2s ease;
 }

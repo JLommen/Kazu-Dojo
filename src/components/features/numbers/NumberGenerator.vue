@@ -17,7 +17,7 @@
 <template>
   <div class="space-y-8">
     <!-- Main number display card with hover effects -->
-    <div class="card-hover">
+    <div class="card">
       <div class="text-center">
         <h3 class="text-2xl font-semibold mb-6" style="color: var(--text-primary);">
           Number Display
@@ -31,8 +31,8 @@
               class="text-6xl font-bold rounded-xl p-8 border-2 transition-all duration-300"
               :class="{ 'opacity-75': isRevealed }"
               :style="isRevealed 
-                ? 'color: var(--accent-primary); background: var(--bg-secondary); border-color: var(--border-light);' 
-                : 'color: var(--accent-primary); background: var(--bg-primary); border-color: var(--border-light);'"
+                ? 'color: var(--accent); background: var(--bg-secondary); border-color: var(--border-light);' 
+                : 'color: var(--accent); background: var(--bg-primary); border-color: var(--border-light);'"
             >
               {{ formattedNumber || 'Click Generate to start' }}
             </div>

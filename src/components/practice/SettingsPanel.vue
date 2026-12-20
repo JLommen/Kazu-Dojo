@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useId } from 'vue'
+import { useMissedStore } from '@/stores/missed'
 import { useSettingsStore } from '@/stores/settings'
 import ChoiceTile from './ChoiceTile.vue'
 import SettingsGroup from './SettingsGroup.vue'
@@ -8,6 +9,7 @@ const showFurigana = defineModel<boolean>('showFurigana', { required: true })
 const showRomaji = defineModel<boolean>('showRomaji', { required: true })
 
 const { general } = useSettingsStore()
+const missed = useMissedStore()
 const contentId = useId()
 </script>
 
@@ -37,6 +39,24 @@ const contentId = useId()
         <div class="tiles">
           <ChoiceTile v-model="showFurigana" type="checkbox" label="Hiragana" />
           <ChoiceTile v-model="showRomaji" type="checkbox" label="Romaji" />
+        </div>
+      </SettingsGroup>
+
+      <SettingsGroup
+        title="Missed"
+        hint="What you miss comes back more often, until you get it right twice. Saved in this browser only."
+      >
+        <div class="flex items-center justify-between gap-3">
+          <p data-testid="missed">
+            {{
+              missed.count === 0
+                ? 'Nothing to repeat'
+                : `${missed.count} ${missed.count === 1 ? 'pattern' : 'patterns'} to repeat`
+            }}
+          </p>
+          <button type="button" class="btn-quiet px-3 border border-control" @click="missed.clear">
+            Clear
+          </button>
         </div>
       </SettingsGroup>
     </div>

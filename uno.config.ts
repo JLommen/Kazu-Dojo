@@ -21,7 +21,7 @@ export default defineConfig({
     },
   },
   shortcuts: {
-    btn: 'inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-xl font-semibold transition-colors duration-150',
+    btn: 'inline-flex items-center justify-center gap-2 min-h-12 px-3 sm:px-5 rounded-xl font-semibold transition-colors duration-150',
     'btn-primary': 'btn bg-accent text-on-accent hover:bg-accent-hover',
     'btn-secondary': 'btn bg-card text-ink border border-control hover:bg-accent-tint',
     'btn-quiet':

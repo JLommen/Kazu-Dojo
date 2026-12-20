@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import type { Practice } from '@/composables/usePractice'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -11,6 +11,13 @@ const props = defineProps<{
 }>()
 
 const { general } = useSettingsStore()
+const mainButton = useTemplateRef('mainButton')
+
+/** The button that was pressed disappears, so move the focus to the one that stays. */
+function miss() {
+  props.practice.miss()
+  mainButton.value?.focus()
+}
 
 /** The digits and the Japanese units between them, e.g. 12 · 万 · 3456 · 本 */
 const segments = computed(() =>
@@ -76,7 +83,8 @@ const width = computed(() =>
       </div>
     </div>
 
-    <div class="flex gap-3 sm:justify-center">
+    <!-- Three columns, so the main button doesn't move when "Missed it" appears next to it -->
+    <div class="flex gap-2 sm:grid sm:grid-cols-3 sm:gap-3">
       <button
         type="button"
         class="btn-secondary"
@@ -84,18 +92,29 @@ const width = computed(() =>
         @click="practice.listen"
       >
         <i aria-hidden="true" class="i-lucide-volume-2 w-5 h-5"></i>
-        Listen
+        <span class="sr-only sm:not-sr-only">Listen</span>
         <kbd v-if="general.shortcuts" aria-hidden="true" class="key">L</kbd>
       </button>
       <!-- One button for both steps, so it keeps its place and its focus -->
       <button
+        ref="mainButton"
         type="button"
-        class="btn-primary flex-1 sm:flex-none sm:min-w-56"
+        class="btn-primary flex-1"
         :aria-keyshortcuts="general.shortcuts ? 'Space' : undefined"
         @click="practice.advance"
       >
-        {{ practice.isRevealed ? 'Next' : 'Show reading' }}
+        {{ practice.isRevealed ? 'Got it' : 'Show reading' }}
         <kbd v-if="general.shortcuts" aria-hidden="true" class="key">Space</kbd>
+      </button>
+      <button
+        v-if="practice.isRevealed"
+        type="button"
+        class="btn-secondary flex-1"
+        :aria-keyshortcuts="general.shortcuts ? 'M' : undefined"
+        @click="miss"
+      >
+        Missed it
+        <kbd v-if="general.shortcuts" aria-hidden="true" class="key">M</kbd>
       </button>
     </div>
   </section>

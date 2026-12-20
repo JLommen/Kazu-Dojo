@@ -4,7 +4,13 @@ import express from 'express'
 const distDir = path.join(import.meta.dirname, 'dist')
 
 const MAX_TEXT_LENGTH = 100
+const DAY_MS = 24 * 60 * 60 * 1000
+
+// Limits for all visitors together, to keep the Google bill at zero. Google's monthly free tier for
+// this voice is at least 1 million characters, and 30,000 a day stays below that.
 const RATE_LIMIT_MS = 3000
+const DAILY_CHARACTERS = 30_000
+
 const CACHE_SIZE = 500
 const GOOGLE_TTS_URL = 'https://texttospeech.googleapis.com/v1/text:synthesize'
 
@@ -26,28 +32,36 @@ async function synthesize(text, apiKey, fetch) {
   return Buffer.from(audioContent, 'base64')
 }
 
-/** Allows one call per visitor per RATE_LIMIT_MS. Returns how long to wait, or 0 if allowed. */
-function createRateLimiter(now) {
-  const lastCalls = new Map()
+/**
+ * Guards the calls that cost money. Returns how many ms to wait, or 0 if the call may go ahead.
+ * The counts are kept in memory, so this only covers everyone if a single copy of the server runs.
+ */
+function createSpendingGuard(now) {
+  let lastCall = -Infinity
+  let day = 0
+  let charactersToday = 0
 
-  return (visitor) => {
+  return (characters) => {
     const time = now()
-    for (const [key, lastCall] of lastCalls) {
-      if (time - lastCall >= RATE_LIMIT_MS) lastCalls.delete(key)
+    const today = Math.floor(time / DAY_MS)
+    if (today !== day) {
+      day = today
+      charactersToday = 0
     }
-    if (lastCalls.has(visitor)) return RATE_LIMIT_MS - (time - lastCalls.get(visitor))
-    lastCalls.set(visitor, time)
+    if (charactersToday + characters > DAILY_CHARACTERS) return (today + 1) * DAY_MS - time
+    if (time - lastCall < RATE_LIMIT_MS) return RATE_LIMIT_MS - (time - lastCall)
+
+    lastCall = time
+    charactersToday += characters
     return 0
   }
 }
 
 export function createApp({ apiKey, fetch = globalThis.fetch, now = Date.now }) {
   const app = express()
-  const waitTime = createRateLimiter(now)
+  const waitTime = createSpendingGuard(now)
   const audioCache = new Map()
 
-  // Cloud Run's proxy adds the visitor's address as the last X-Forwarded-For entry
-  app.set('trust proxy', 1)
   app.use(express.json())
 
   app.post('/api/tts', async (req, res) => {
@@ -60,13 +74,13 @@ export function createApp({ apiKey, fetch = globalThis.fetch, now = Date.now }) 
 
     let audio = audioCache.get(text)
     if (!audio) {
-      const wait = waitTime(req.ip)
+      const wait = waitTime(text.length)
       if (wait > 0) {
         const seconds = Math.ceil(wait / 1000)
         return res
           .status(429)
           .set('Retry-After', String(seconds))
-          .json({ error: `Please wait ${seconds} seconds before the next request` })
+          .json({ error: `Speech limit reached, try again in ${seconds} seconds` })
       }
       try {
         audio = await synthesize(text, apiKey, fetch)

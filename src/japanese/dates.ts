@@ -105,8 +105,7 @@ export function formatDate(parts: DateParts, timeFormat: TimeFormat): string {
         prefix = half.kanji
         value = half.hour
       }
-      const text = component === 'year' ? String(value) : String(value).padStart(2, '0')
-      return prefix + text + KANJI[component]
+      return prefix + value + KANJI[component]
     })
     .join('')
 }

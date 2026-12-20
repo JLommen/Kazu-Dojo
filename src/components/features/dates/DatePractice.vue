@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import PracticeStage from '@/components/practice/PracticeStage.vue'
 import { usePractice } from '@/composables/usePractice'
 import { formatDate, readDate } from '@/japanese/dates'
+import { datePatterns } from '@/japanese/patterns'
 import { randomDateParts } from '@/japanese/random'
 import { useSettingsStore } from '@/stores/settings'
 import DateSettings from './DateSettings.vue'
@@ -13,6 +14,7 @@ const practice = usePractice({
   generate: () => randomDateParts(settings.components),
   format: (parts) => formatDate(parts, settings.timeFormat),
   read: (parts) => readDate(parts, settings.timeFormat),
+  patternsOf: (parts) => datePatterns(parts, settings.timeFormat),
   regenerateOn: () => settings.components,
 })
 

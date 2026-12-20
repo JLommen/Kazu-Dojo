@@ -20,9 +20,9 @@ describe('number formats', () => {
 describe('date formats', () => {
   test('24-hour and 12-hour clock', () => {
     const parts = { year: 2024, month: 2, day: 5, hour: 14, minute: 5 }
-    expect(formatDate(parts, '24-hour')).toBe('2024年02月05日14時05分')
-    expect(formatDate(parts, '12-hour')).toBe('2024年02月05日午後02時05分')
-    expect(formatDate({ hour: 0 }, '12-hour')).toBe('午前00時')
+    expect(formatDate(parts, '24-hour')).toBe('2024年2月5日14時5分')
+    expect(formatDate(parts, '12-hour')).toBe('2024年2月5日午後2時5分')
+    expect(formatDate({ hour: 0 }, '12-hour')).toBe('午前0時')
   })
 
   test('gaps between components are filled in', () => {

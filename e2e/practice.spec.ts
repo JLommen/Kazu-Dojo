@@ -3,7 +3,8 @@ import { test, expect, type Page } from '@playwright/test'
 const display = (page: Page) => page.getByTestId('display')
 const reading = (page: Page) => page.getByTestId('reading')
 const showReading = (page: Page) => page.getByRole('button', { name: 'Show reading' })
-const next = (page: Page) => page.getByRole('button', { name: 'Next' })
+const gotIt = (page: Page) => page.getByRole('button', { name: 'Got it' })
+const missedIt = (page: Page) => page.getByRole('button', { name: 'Missed it' })
 
 async function open(page: Page, hash: '#numbers' | '#dates', settings: object = {}) {
   await page.addInitScript((saved) => {
@@ -21,7 +22,7 @@ test('shows the reading of a number and moves on to the next', async ({ page }) 
   await showReading(page).click()
   await expect(reading(page)).toContainText('まん')
 
-  await next(page).click()
+  await gotIt(page).click()
   await expect(reading(page)).toBeHidden()
   await expect(display(page)).not.toHaveText(first!)
 })
@@ -63,6 +64,40 @@ test('pages can be linked to and the back button works', async ({ page }) => {
   await expect(page).toHaveTitle(/Numbers/)
 })
 
+test('missed patterns are remembered and go away once they are answered correctly', async ({
+  page,
+}) => {
+  // With つ and one digit there are only nine items, and each is its own pattern
+  await open(page, '#numbers', { number: { digitRange: [1, 1], counters: ['tsu'] } })
+  const missed = page.getByTestId('missed')
+  await expect(missed).toHaveText('Nothing to repeat')
+  await expect(missedIt(page)).toBeHidden()
+
+  await showReading(page).click()
+  const item = (await display(page).textContent())!
+  await missedIt(page).click()
+  await expect(missed).toHaveText('1 pattern to repeat')
+  await expect(display(page)).not.toHaveText(item)
+
+  await page.reload()
+  await expect(missed).toHaveText('1 pattern to repeat')
+
+  await expect(async () => {
+    await showReading(page).click()
+    await gotIt(page).click()
+    await expect(missed).toHaveText('Nothing to repeat', { timeout: 50 })
+  }).toPass({ intervals: [0] })
+})
+
+test('missed patterns can be cleared', async ({ page }) => {
+  await open(page, '#numbers')
+  await showReading(page).click()
+  await missedIt(page).click()
+  await expect(page.getByTestId('missed')).toContainText('to repeat')
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect(page.getByTestId('missed')).toHaveText('Nothing to repeat')
+})
+
 test.describe('keyboard', () => {
   test('space shows the reading and moves on, also after clicking an option', async ({ page }) => {
     await open(page, '#numbers')
@@ -91,9 +126,24 @@ test.describe('keyboard', () => {
     await page.keyboard.press('Tab')
     await showReading(page).focus()
     await page.keyboard.press('Space')
-    await expect(next(page)).toBeFocused()
+    await expect(gotIt(page)).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(showReading(page)).toBeFocused()
+
+    await page.keyboard.press('Space')
+    await missedIt(page).focus()
+    await page.keyboard.press('Space')
+    await expect(showReading(page)).toBeFocused()
+  })
+
+  test('M marks an item as missed, but only after the reading is shown', async ({ page }) => {
+    await open(page, '#numbers')
+    await page.keyboard.press('m')
+    await expect(page.getByTestId('missed')).toHaveText('Nothing to repeat')
+    await page.keyboard.press('Space')
+    await page.keyboard.press('m')
+    await expect(page.getByTestId('missed')).not.toHaveText('Nothing to repeat')
+    await expect(reading(page)).toBeHidden()
   })
 
   test('space works after switching pages by keyboard, shift+space does nothing', async ({

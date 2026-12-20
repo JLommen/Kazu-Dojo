@@ -33,23 +33,36 @@ In production, set these environment variables on the container:
 
 ## Limits
 
-- Each visitor can request new audio once every 3 seconds. Faster requests use the browser's voice.
-- The server keeps up to 500 clips in memory. Replaying those costs nothing and isn't limited.
-- The server only accepts hiragana, up to 100 characters, so it can't be used to read out other texts.
-- **There is no limit across all visitors together.** Set a quota for the API in the Google Cloud Console to cap your costs.
-- Limits and clips are kept per running copy of the server, and are gone after a restart.
-- Visitors are told apart by the address that one proxy in front of the server passes on, as on Cloud Run. Without a proxy, visitors can fake that address and get around the limit.
+Google charges per character above a monthly free tier, so the server limits what it sends to Google. These limits are for all visitors together:
+
+- One request every 3 seconds
+- 30,000 characters a day (days start at 00:00 UTC). That is less than 1 million a month, which is within the [free tier](https://cloud.google.com/text-to-speech/pricing).
+
+Above a limit, the app uses the browser's voice. The limits are set at the top of `server/app.js`.
+
+**Run only one copy of the server.** Each copy counts for itself, so more copies would multiply the limits. On Cloud Run, set this once:
+
+```bash
+gcloud run services update kazu-dojo-vue --region=us-central1 --project=kazu-dojo --max-instances=1
+```
+
+The counts start again when the server restarts, which on Cloud Run also happens after a quiet period. For more certainty:
+
+- Lower the requests per minute quota of the Text-to-Speech API in the Google Cloud Console. Google has no daily quota.
+- Set a budget alert. It sends an email but doesn't stop the spending.
+
+The server also keeps up to 500 clips in memory, and replaying those is free and not limited. It only accepts hiragana, up to 100 characters, so it can't be used to read out other texts.
 
 ## API
 
 `POST /api/tts` with `{"text": "いち"}` returns an MP3 file, or one of these errors:
 
-| Status | Meaning                                    |
-| ------ | ------------------------------------------ |
-| 400    | The text isn't 1 to 100 hiragana           |
-| 429    | Too soon after this visitor's last request |
-| 502    | Google returned an error or didn't answer  |
-| 503    | The server has no API key                  |
+| Status | Meaning                                                      |
+| ------ | ------------------------------------------------------------ |
+| 400    | The text isn't 1 to 100 hiragana                             |
+| 429    | A limit was reached. `Retry-After` gives the seconds to wait |
+| 502    | Google returned an error or didn't answer                    |
+| 503    | The server has no API key                                    |
 
 `GET /api/health` returns `{"status": "healthy", "ttsConfigured": true}`. `ttsConfigured` is `false` without an API key.
 

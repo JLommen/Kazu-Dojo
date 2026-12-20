@@ -4,10 +4,10 @@ import { createApp } from './app.js'
 
 let server, time, googleCalls, googleStatus
 
-const say = (text, visitor = '1.1.1.1') =>
+const say = (text) =>
   fetch(`http://localhost:${server.address().port}/api/tts`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': visitor },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ text }),
   })
 
@@ -36,12 +36,31 @@ test('returns audio', async () => {
   assert.equal(await response.text(), 'mp3')
 })
 
-test('limits each visitor separately', async () => {
-  assert.equal((await say('いち', '1.1.1.1')).status, 200)
-  assert.equal((await say('に', '1.1.1.1')).status, 429)
-  assert.equal((await say('に', '2.2.2.2')).status, 200)
+test('allows one request every 3 seconds for all visitors together', async () => {
+  assert.equal((await say('いち')).status, 200)
+  const limited = await say('に')
+  assert.equal(limited.status, 429)
+  assert.equal(limited.headers.get('retry-after'), '3')
   time = 3000
-  assert.equal((await say('さん', '1.1.1.1')).status, 200)
+  assert.equal((await say('に')).status, 200)
+})
+
+test('stops at 30,000 characters a day and starts again the next day', async () => {
+  const kana = [...'あいうえおかきくけこさしすせそたちつてと']
+  // 300 different texts of 100 characters
+  const texts = Array.from({ length: 300 }, (_, i) =>
+    (kana[i % 20] + kana[Math.floor(i / 20)]).padEnd(100, 'ん'),
+  )
+  for (const text of texts) {
+    assert.equal((await say(text)).status, 200)
+    time += 3000
+  }
+  assert.equal((await say('いち')).status, 429)
+  assert.equal((await say(texts[299])).status, 200, 'cached audio still works')
+  assert.equal(googleCalls.join('').length, 30_000)
+
+  time = 24 * 60 * 60 * 1000
+  assert.equal((await say('いち')).status, 200)
 })
 
 test('cached audio is free: no Google call and no limit', async () => {

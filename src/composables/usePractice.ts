@@ -1,7 +1,7 @@
 import { computed, onUnmounted, reactive, ref, shallowRef, watch } from 'vue'
 import type { Reading } from '@/japanese/reading'
 import { speak, stopSpeech } from '@/services/tts'
-import { usePracticeShortcuts } from './usePracticeShortcuts'
+import { useShortcuts } from './useShortcuts'
 
 interface PracticeOptions<T> {
   generate: () => T
@@ -35,7 +35,8 @@ export function usePractice<T>({ generate, format, read, regenerateOn }: Practic
   }
 
   watch(regenerateOn, next, { deep: true })
-  usePracticeShortcuts({ space: advance, z: listen })
+  // Z was the original key for listening and still works
+  useShortcuts({ ' ': advance, l: listen, z: listen })
   onUnmounted(stopSpeech)
 
   return reactive({ display, reading, isRevealed, advance, listen })

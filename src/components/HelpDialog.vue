@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useTemplateRef } from 'vue'
 import ChoiceTile from '@/components/practice/ChoiceTile.vue'
+import { useShortcuts } from '@/composables/useShortcuts'
 import { useSettingsStore } from '@/stores/settings'
 
 const { general } = useSettingsStore()
@@ -8,8 +9,12 @@ const dialog = useTemplateRef('dialog')
 
 const shortcuts = [
   { action: 'Show the reading, then move on', key: 'Space' },
-  { action: 'Listen', key: 'Z' },
+  { action: 'Listen', key: 'L' },
+  { action: 'Open this help', key: '?' },
 ]
+
+const open = () => dialog.value?.showModal()
+useShortcuts({ '?': open })
 
 /** Clicks on the backdrop land on the dialog itself, clicks on its contents don't. */
 function closeOnBackdrop(event: MouseEvent) {
@@ -18,7 +23,13 @@ function closeOnBackdrop(event: MouseEvent) {
 </script>
 
 <template>
-  <button type="button" class="btn-quiet" aria-haspopup="dialog" @click="dialog?.showModal()">
+  <button
+    type="button"
+    class="btn-quiet"
+    aria-haspopup="dialog"
+    :aria-keyshortcuts="general.shortcuts ? '?' : undefined"
+    @click="open"
+  >
     <i aria-hidden="true" class="i-lucide-circle-help w-5 h-5"></i>
     <span class="sr-only sm:not-sr-only">Help</span>
   </button>

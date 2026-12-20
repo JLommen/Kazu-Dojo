@@ -80,12 +80,12 @@ const width = computed(() =>
       <button
         type="button"
         class="btn-secondary"
-        :aria-keyshortcuts="general.shortcuts ? 'Z' : undefined"
+        :aria-keyshortcuts="general.shortcuts ? 'L' : undefined"
         @click="practice.listen"
       >
         <i aria-hidden="true" class="i-lucide-volume-2 w-5 h-5"></i>
         Listen
-        <kbd v-if="general.shortcuts" aria-hidden="true" class="key">Z</kbd>
+        <kbd v-if="general.shortcuts" aria-hidden="true" class="key">L</kbd>
       </button>
       <!-- One button for both steps, so it keeps its place and its focus -->
       <button

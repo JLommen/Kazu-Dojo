@@ -38,7 +38,7 @@ export function formatJapanese(numStr: string): string {
 
   for (let i = 0; i < chunks.length; i++) {
     if (i >= units.length) break
-    let c = chunks[i]
+    const c = chunks[i]
     if (c === '0000') continue // Skip empty chunks
     const n = parseInt(c, 10)
     if (n === 0) continue
@@ -60,8 +60,8 @@ export function formatGroupsOf4(numStr: string): string {
   let s = ''
   let i = numStr.length
   while (i > 0) {
-    let start = Math.max(i - 4, 0)
-    let chunk = numStr.slice(start, i)
+    const start = Math.max(i - 4, 0)
+    const chunk = numStr.slice(start, i)
     s = s ? chunk + ' ' + s : chunk
     i -= 4
   }
@@ -976,7 +976,7 @@ export function convertCounter(
     return { kanji: '', furigana: '', romaji: '' }
   }
 
-  let kanji = num.toString() + counter.kanji
+  const kanji = num.toString() + counter.kanji
 
   // For most counters, we need to combine the full number reading with counter-specific modifications
   // Get the base number reading first
@@ -1195,7 +1195,6 @@ export function convertCounter(
 export function generateRandomDate(
   components: ('year' | 'month' | 'day' | 'hour' | 'minute' | 'second')[],
 ): Date {
-  const now = new Date()
   const date = new Date()
 
   if (components.includes('year')) {

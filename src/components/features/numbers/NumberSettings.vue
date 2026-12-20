@@ -208,7 +208,7 @@
 // IMPORTS
 // ============================================================================
 
-import { ref, computed } from 'vue'
+import { computed } from 'vue'
 import { useSettingsStore } from '@/stores/settings'
 import { AVAILABLE_COUNTERS } from '@/utils/formatters'
 

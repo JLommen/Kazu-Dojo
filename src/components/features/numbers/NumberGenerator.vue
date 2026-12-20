@@ -109,8 +109,7 @@ import {
   getFormatFunction, 
   generateRandomNumber, 
   convertNumberToJapanese, 
-  convertCounter,
-  AVAILABLE_COUNTERS 
+  convertCounter
 } from '@/utils/formatters'
 import type { NumberReading } from '@/types'
 import NumberSettings from './NumberSettings.vue'
